@@ -1,24 +1,48 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+import { OpeningExperience } from "@/components/wedding/OpeningExperience";
+import { WelcomeScreen } from "@/components/wedding/WelcomeScreen";
+import { Hero } from "@/components/wedding/Hero";
+import { LoveStory } from "@/components/wedding/LoveStory";
+import { Events } from "@/components/wedding/Events";
+import { Families } from "@/components/wedding/Families";
+import { Gallery } from "@/components/wedding/Gallery";
+import { Countdown } from "@/components/wedding/Countdown";
+import { RSVP } from "@/components/wedding/RSVP";
+import { Blessings } from "@/components/wedding/Blessings";
+import { Contact } from "@/components/wedding/Contact";
+import { Footer } from "@/components/wedding/Footer";
+import { ClosingExperience } from "@/components/wedding/ClosingExperience";
+import { Nav } from "@/components/wedding/Nav";
+import { useLenis } from "@/hooks/useLenis";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
+export const Route = createFileRoute("/")({ component: Index });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  useLenis();
+  const [opened, setOpened] = useState(false);
+  const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main className="relative bg-ivory">
+      <OpeningExperience onEnter={() => {}} />
+      {!opened ? (
+        <WelcomeScreen onEnter={() => { setOpened(true); setTimeout(() => scrollTo("hero"), 100); }} />
+      ) : (
+        <>
+          <Nav />
+          <Hero onCTA={() => scrollTo("events")} />
+          <LoveStory />
+          <Events />
+          <Families />
+          <Gallery />
+          <Countdown />
+          <RSVP />
+          <Blessings />
+          <Contact />
+          <Footer />
+          <ClosingExperience />
+        </>
+      )}
+    </main>
   );
 }
