@@ -6,7 +6,6 @@ import g4 from "@/assets/gallery-4.jpg";
 import g5 from "@/assets/gallery-5.jpg";
 import g6 from "@/assets/gallery-6.jpg";
 
-// All copy uses placeholders — replace via dashboard integration later.
 export const wedding = {
   brideName: "{Bride-Name}",
   groomName: "{Groom-Name}",
@@ -60,5 +59,3 @@ export const wedding = {
   ],
   mapUrl: "{Google-Maps-URL}",
 };
-
-export type Wedding = typeof wedding;
