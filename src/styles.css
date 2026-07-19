@@ -4,6 +4,67 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@theme {
+  --color-ivory: #FFFDF8;
+  --color-warm-white: #FCFAF7;
+  --color-beige: #F5EFE6;
+  --color-gold: #D4AF37;
+  --color-gold-soft: #E8C87A;
+  --color-rose-gold: #B76E79;
+  --color-maroon: #6D071A;
+  --color-burgundy: #4E1027;
+  --font-display: "Cinzel", "Playfair Display", serif;
+  --font-serif: "Cormorant Garamond", "Playfair Display", serif;
+  --font-sans: "Inter", "Poppins", ui-sans-serif, system-ui;
+}
+
+@keyframes float-up {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+@keyframes shimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(212,175,55,0.3), 0 0 40px rgba(212,175,55,0.1); }
+  50% { box-shadow: 0 0 40px rgba(212,175,55,0.6), 0 0 80px rgba(212,175,55,0.2); }
+}
+@keyframes door-open-left {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+@keyframes door-open-right {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(100%); }
+}
+
+@utility gold-text {
+  background: linear-gradient(135deg, #D4AF37 0%, #F5E7A8 50%, #B8860B 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  background-size: 200% 200%;
+  animation: shimmer 6s ease-in-out infinite;
+}
+
+@utility gold-border {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--color-ivory), var(--color-ivory)) padding-box,
+    linear-gradient(135deg, #D4AF37, #F5E7A8, #B8860B) border-box;
+}
+
+@utility glass-card {
+  background: rgba(255,253,248,0.55);
+  backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(212,175,55,0.3);
+}
+
+html, body { background: var(--color-ivory); color: var(--color-burgundy); }
+
 /*
  * Design system definition.
  *

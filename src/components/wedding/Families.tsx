@@ -1,0 +1,53 @@
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { X } from "lucide-react";
+import { SectionTitle } from "./SectionTitle";
+import { wedding } from "./data";
+type Fam = typeof wedding.families.bride;
+export function Families() {
+  const [open, setOpen] = useState<Fam | null>(null);
+  return (
+    <section id="families" className="relative bg-beige py-24 md:py-32">
+      <div className="mx-auto max-w-6xl px-6">
+        <SectionTitle eyebrow="With Blessings" title="Meet the Families" subtitle="Two families uniting into one." />
+        <div className="mt-20 grid grid-cols-1 md:grid-cols-2 gap-10">
+          {[wedding.families.bride, wedding.families.groom].map((f) => (
+            <motion.button key={f.title} onClick={() => setOpen(f)} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} whileHover={{ y: -6 }} className="group relative overflow-hidden rounded-3xl border border-gold/40 bg-white text-left shadow-lg">
+              <div className="aspect-[4/5] overflow-hidden">
+                <img src={f.photo} alt={f.title} loading="lazy" width={800} height={1000} className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-110" />
+              </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-burgundy/90 via-burgundy/20 to-transparent" />
+              <div className="absolute bottom-0 left-0 right-0 p-8 text-ivory">
+                <p className="text-xs uppercase tracking-[0.4em] text-gold" style={{ fontFamily: "var(--font-display)" }}>Family</p>
+                <h3 className="mt-2 text-4xl" style={{ fontFamily: "var(--font-serif)" }}>{f.title}</h3>
+                <p className="mt-2 text-sm text-ivory/70">Tap to meet the family →</p>
+              </div>
+            </motion.button>
+          ))}
+        </div>
+      </div>
+      <AnimatePresence>
+        {open && (
+          <motion.div className="fixed inset-0 z-50 flex items-center justify-center bg-burgundy/70 backdrop-blur-md p-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(null)}>
+            <motion.div initial={{ scale: 0.9, y: 30, opacity: 0 }} animate={{ scale: 1, y: 0, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }} transition={{ type: "spring", damping: 20 }} className="relative max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-3xl bg-ivory p-10 border border-gold/40" onClick={(e) => e.stopPropagation()}>
+              <button onClick={() => setOpen(null)} aria-label="Close" className="absolute right-4 top-4 rounded-full p-2 hover:bg-beige"><X className="h-5 w-5 text-burgundy" /></button>
+              <h3 className="text-4xl text-burgundy" style={{ fontFamily: "var(--font-serif)" }}>{open.title}</h3>
+              <div className="mt-8 space-y-6">
+                {open.members.map((m, i) => (
+                  <div key={i} className="flex gap-4 border-b border-gold/20 pb-6 last:border-0">
+                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-maroon to-burgundy text-gold text-xl" style={{ fontFamily: "var(--font-serif)" }}>•</div>
+                    <div>
+                      <p className="text-xs uppercase tracking-[0.3em] text-gold" style={{ fontFamily: "var(--font-display)" }}>{m.relation}</p>
+                      <p className="text-xl text-burgundy" style={{ fontFamily: "var(--font-serif)" }}>{m.name}</p>
+                      <p className="mt-1 text-sm text-burgundy/70">{m.bio}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </section>
+  );
+}
