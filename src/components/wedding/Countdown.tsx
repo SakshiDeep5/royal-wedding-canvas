@@ -21,8 +21,8 @@ export function Countdown() {
         <h2 className="mt-4 text-4xl md:text-6xl" style={{ fontFamily: "var(--font-serif)" }}>Until We Say <span className="italic gold-text">I Do</span></h2>
         <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6">
           {items.map((i) => (
-            <motion.div key={i.label} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="rounded-3xl border border-gold/40 bg-ivory/5 backdrop-blur px-4 py-8">
-              <motion.div key={i.val} initial={{ y: -10, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.4 }} className="text-5xl md:text-7xl gold-text" style={{ fontFamily: "var(--font-serif)" }}>{String(i.val).padStart(2, "0")}</motion.div>
+            <motion.div key={i.label} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="rounded-3xl border border-gold/40 bg-ivory/5 backdrop-blur px-4 py-8 shadow-[0_0_20px_rgba(212,175,55,0.4)]">
+              <motion.div key={i.val} initial={{ y: -10, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.4 }} className="text-5xl md:text-7xl gold-text drop-shadow-[0_0_10px_rgba(212,175,55,0.8)]" style={{ fontFamily: "var(--font-serif)" }}>{String(i.val).padStart(2, "0")}</motion.div>
               <p className="mt-2 text-xs uppercase tracking-[0.4em] text-ivory/70" style={{ fontFamily: "var(--font-display)" }}>{i.label}</p>
             </motion.div>
           ))}

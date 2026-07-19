@@ -12,8 +12,8 @@ export function Families() {
         <SectionTitle eyebrow="With Blessings" title="Meet the Families" subtitle="Two families uniting into one." />
         <div className="mt-20 grid grid-cols-1 md:grid-cols-2 gap-10">
           {[wedding.families.bride, wedding.families.groom].map((f) => (
-            <motion.button key={f.title} onClick={() => setOpen(f)} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} whileHover={{ y: -6 }} className="group relative overflow-hidden rounded-3xl border border-gold/40 bg-white text-left shadow-lg">
-              <div className="aspect-[4/5] overflow-hidden">
+            <motion.button key={f.title} onClick={() => setOpen(f)} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} whileHover={{ y: -6 }} className="group relative overflow-hidden rounded-3xl border-4 border-gold bg-white text-left shadow-lg hover:shadow-[0_0_40px_rgba(212,175,55,0.6)] transition-all duration-500">
+              <div className="aspect-[3/2] overflow-hidden">
                 <img src={f.photo} alt={f.title} loading="lazy" width={800} height={1000} className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-110" />
               </div>
               <div className="absolute inset-0 bg-gradient-to-t from-burgundy/90 via-burgundy/20 to-transparent" />

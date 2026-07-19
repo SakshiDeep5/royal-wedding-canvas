@@ -18,14 +18,20 @@ export function Contact() {
               </div>
             </motion.div>
           ))}
-          <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.3 }} className="rounded-3xl overflow-hidden border border-gold/30 bg-gradient-to-br from-maroon to-burgundy p-8 text-ivory md:col-span-3">
-            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-              <div>
-                <p className="text-xs uppercase tracking-[0.4em] text-gold" style={{ fontFamily: "var(--font-display)" }}>The Venue</p>
-                <h3 className="mt-2 text-3xl" style={{ fontFamily: "var(--font-serif)" }}>{wedding.venue}</h3>
-                <p className="text-ivory/70">{wedding.city}</p>
+          <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.3 }} className="rounded-3xl overflow-hidden border border-gold/30 bg-gradient-to-br from-maroon to-burgundy text-ivory md:col-span-3">
+            <div className="flex flex-col md:flex-row">
+              <div className="w-full md:w-1/3">
+                {/* @ts-ignore */}
+                <img src={wedding.venueImage} alt={wedding.venue} className="h-full w-full object-cover min-h-[200px]" />
               </div>
-              <a href={wedding.mapUrl} className="inline-flex items-center gap-2 rounded-full border border-gold px-6 py-3 text-xs uppercase tracking-[0.3em] text-gold hover:bg-gold hover:text-burgundy transition-colors" style={{ fontFamily: "var(--font-display)" }}><MapPin className="h-4 w-4" /> Open in Maps</a>
+              <div className="flex flex-1 flex-col md:flex-row md:items-center md:justify-between gap-6 p-8">
+                <div>
+                  <p className="text-xs uppercase tracking-[0.4em] text-gold" style={{ fontFamily: "var(--font-display)" }}>The Venue</p>
+                  <h3 className="mt-2 text-3xl" style={{ fontFamily: "var(--font-serif)" }}>{wedding.venue}</h3>
+                  <p className="text-ivory/70">{wedding.city}</p>
+                </div>
+                <a href={wedding.mapUrl} className="inline-flex shrink-0 items-center gap-2 rounded-full border border-gold px-6 py-3 text-xs uppercase tracking-[0.3em] text-gold hover:bg-gold hover:text-burgundy transition-colors" style={{ fontFamily: "var(--font-display)" }}><MapPin className="h-4 w-4" /> Open in Maps</a>
+              </div>
             </div>
           </motion.div>
         </div>

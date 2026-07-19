@@ -16,7 +16,16 @@ export function LoveStory() {
                   <h3 className="mt-2 text-3xl md:text-4xl text-burgundy" style={{ fontFamily: "var(--font-serif)" }}>{m.title}</h3>
                   <p className="mt-3 text-burgundy/70" style={{ fontFamily: "var(--font-serif)" }}>{m.text}</p>
                 </div>
-                <div className="hidden md:block" />
+                <div className={i % 2 === 0 ? "md:pl-16" : "md:pr-16 md:text-right"}>
+                  <motion.div 
+                    whileHover={{ scale: 1.05, rotate: i % 2 === 0 ? 2 : -2 }} 
+                    whileTap={{ scale: 0.9 }}
+                    className="relative overflow-hidden rounded-2xl border-4 border-gold/40 shadow-xl cursor-pointer"
+                  >
+                    {/* @ts-ignore */}
+                    <img src={m.image} alt={m.title} className="w-full h-48 md:h-64 object-cover" />
+                  </motion.div>
+                </div>
                 <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
                   <div className="h-5 w-5 rounded-full bg-gold shadow-[0_0_20px_rgba(212,175,55,0.7)]" />
                 </div>

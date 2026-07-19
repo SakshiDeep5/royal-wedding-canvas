@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Sparkles, Flower2, Music, Heart, GlassWater, MapPin, Calendar, Clock } from "lucide-react";
+import { Sparkles, Flower2, Music, Heart, GlassWater, MapPin, Calendar, Clock, Shirt } from "lucide-react";
 import { SectionTitle } from "./SectionTitle";
 import { wedding } from "./data";
 const icons: Record<string, any> = { haldi: Sparkles, mehendi: Flower2, sangeet: Music, wedding: Heart, reception: GlassWater };
@@ -13,7 +13,7 @@ export function Events() {
             const Icon = icons[e.key] ?? Heart;
             return (
               <motion.article key={e.key} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.7, delay: i * 0.08 }}
-                className="group relative overflow-hidden rounded-3xl border border-gold/30 bg-white/70 p-8 backdrop-blur transition-all duration-500 hover:-translate-y-1 hover:border-gold hover:shadow-[0_20px_60px_-20px_rgba(212,175,55,0.5)]">
+                className="group relative overflow-hidden rounded-3xl border-4 border-gold/30 bg-beige/80 p-8 backdrop-blur transition-all duration-500 hover:-translate-y-2 hover:scale-[1.02] hover:border-gold hover:shadow-[0_0_40px_rgba(212,175,55,0.6)]">
                 <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-maroon to-burgundy text-gold shadow-lg"><Icon className="h-7 w-7" /></div>
                 <h3 className="text-3xl text-burgundy" style={{ fontFamily: "var(--font-serif)" }}>{e.title}</h3>
                 <p className="mt-3 text-burgundy/70" style={{ fontFamily: "var(--font-serif)" }}>{e.desc}</p>
@@ -21,6 +21,8 @@ export function Events() {
                   <li className="flex items-center gap-2"><Calendar className="h-4 w-4 text-gold" /> {e.date}</li>
                   <li className="flex items-center gap-2"><Clock className="h-4 w-4 text-gold" /> {e.time}</li>
                   <li className="flex items-center gap-2"><MapPin className="h-4 w-4 text-gold" /> {e.venue}</li>
+                  {/* @ts-ignore */}
+                  {e.dressCode && <li className="flex items-center gap-2"><Shirt className="h-4 w-4 text-gold" /> {e.dressCode}</li>}
                 </ul>
                 <a href={wedding.mapUrl} className="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-gold" style={{ fontFamily: "var(--font-display)" }}>View Location <MapPin className="h-3 w-3" /></a>
               </motion.article>

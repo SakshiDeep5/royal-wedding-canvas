@@ -20,17 +20,17 @@ export const wedding = {
   couplePhoto: couple,
   targetDate: new Date(Date.now() + 1000 * 60 * 60 * 24 * 60).toISOString(),
   loveStory: [
-    { title: "First Meeting", date: "{Date}", text: "{Story-First-Meeting}" },
-    { title: "The Proposal", date: "{Date}", text: "{Story-Proposal}" },
-    { title: "Engagement", date: "{Date}", text: "{Story-Engagement}" },
-    { title: "The Wedding", date: "{Wedding-Date}", text: "{Story-Wedding}" },
+    { title: "First Meeting", date: "{Date}", text: "{Story-First-Meeting}", image: g1 },
+    { title: "The Proposal", date: "{Date}", text: "{Story-Proposal}", image: g2 },
+    { title: "Engagement", date: "{Date}", text: "{Story-Engagement}", image: g3 },
+    { title: "The Wedding", date: "{Wedding-Date}", text: "{Story-Wedding}", image: g4 },
   ],
   events: [
-    { key: "haldi", title: "Haldi", desc: "{Event-Haldi-Desc}", date: "{Date}", time: "{Time}", venue: "{Venue}" },
-    { key: "mehendi", title: "Mehendi", desc: "{Event-Mehendi-Desc}", date: "{Date}", time: "{Time}", venue: "{Venue}" },
-    { key: "sangeet", title: "Sangeet", desc: "{Event-Sangeet-Desc}", date: "{Date}", time: "{Time}", venue: "{Venue}" },
-    { key: "wedding", title: "Wedding", desc: "{Event-Wedding-Desc}", date: "{Date}", time: "{Time}", venue: "{Venue}" },
-    { key: "reception", title: "Reception", desc: "{Event-Reception-Desc}", date: "{Date}", time: "{Time}", venue: "{Venue}" },
+    { key: "haldi", title: "Haldi", desc: "{Event-Haldi-Desc}", date: "{Date}", time: "{Time}", venue: "{Venue}", dressCode: "Yellow / White" },
+    { key: "mehendi", title: "Mehendi", desc: "{Event-Mehendi-Desc}", date: "{Date}", time: "{Time}", venue: "{Venue}", dressCode: "Green / Floral" },
+    { key: "sangeet", title: "Sangeet", desc: "{Event-Sangeet-Desc}", date: "{Date}", time: "{Time}", venue: "{Venue}", dressCode: "Indo-Western / Glamorous" },
+    { key: "wedding", title: "Wedding", desc: "{Event-Wedding-Desc}", date: "{Date}", time: "{Time}", venue: "{Venue}", dressCode: "Traditional Indian" },
+    { key: "reception", title: "Reception", desc: "{Event-Reception-Desc}", date: "{Date}", time: "{Time}", venue: "{Venue}", dressCode: "Formal / Evening Wear" },
   ],
   families: {
     bride: {
@@ -58,4 +58,5 @@ export const wedding = {
     { name: "{Coordinator-Name}", role: "Guest Relations", phone: "{Phone}", email: "{Email}" },
   ],
   mapUrl: "{Google-Maps-URL}",
+  venueImage: g5,
 };

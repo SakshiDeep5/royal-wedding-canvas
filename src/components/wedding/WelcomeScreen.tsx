@@ -6,16 +6,19 @@ import { wedding } from "./data";
 export function WelcomeScreen({ onEnter }: { onEnter: () => void }) {
   return (
     <section className="relative min-h-screen overflow-hidden bg-ivory">
+      {/* Mandala Background */}
+      <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/arabesque.png')] bg-repeat" />
+      
       <GoldenDust /><FloatingPetals count={14} />
       <div className="relative z-10 mx-auto flex min-h-screen max-w-4xl flex-col items-center justify-center px-6 py-24 text-center">
-        <motion.svg initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.2 }} viewBox="0 0 120 120" className="mb-8 h-24 w-24 text-gold" aria-label="Lord Ganesha">
-          <g fill="none" stroke="currentColor" strokeWidth="1.2">
-            <circle cx="60" cy="60" r="55" />
-            <path d="M60 25 C50 25 42 32 42 44 C42 52 46 58 46 62 C40 62 34 68 34 76 C34 88 46 96 60 96 C74 96 86 88 86 76 C86 68 80 62 74 62 C74 58 78 52 78 44 C78 32 70 25 60 25 Z" />
-            <circle cx="52" cy="46" r="2" fill="currentColor" /><circle cx="68" cy="46" r="2" fill="currentColor" />
-            <path d="M60 54 Q56 60 60 66 Q64 60 60 54 Z" fill="currentColor" /><path d="M50 70 Q60 78 70 70" />
-          </g>
-        </motion.svg>
+        <motion.img 
+          initial={{ opacity: 0, scale: 0.8 }} 
+          animate={{ opacity: 1, scale: 1 }} 
+          transition={{ duration: 1.2 }} 
+          src={wedding.gallery[0]} // Placeholder for Ganesha Image
+          alt="Lord Ganesha" 
+          className="mb-8 h-24 w-24 object-contain rounded-full border-2 border-gold/50 p-2 shadow-lg" 
+        />
         <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.4 }} className="text-lg md:text-xl italic text-burgundy/80" style={{ fontFamily: "var(--font-serif)" }}>{wedding.shloka}</motion.p>
         <Divider className="my-8" />
         <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.7 }} className="text-xs uppercase tracking-[0.5em] text-gold" style={{ fontFamily: "var(--font-display)" }}>Happy Wedding</motion.p>

@@ -12,8 +12,7 @@ export function Hero({ onCTA }: { onCTA: () => void }) {
   return (
     <section ref={ref} id="hero" className="relative min-h-screen overflow-hidden bg-burgundy">
       <motion.div style={{ y }} className="absolute inset-0">
-        <img src={wedding.couplePhoto} alt={`${wedding.brideName} and ${wedding.groomName}`} className="h-full w-full object-cover" width={1024} height={1024} />
-        <div className="absolute inset-0 bg-gradient-to-b from-burgundy/40 via-burgundy/20 to-burgundy/80" />
+        <div className="absolute inset-0 bg-gradient-to-b from-burgundy/80 via-burgundy/60 to-burgundy" />
       </motion.div>
       <FloatingPetals count={12} />
       <CornerFlourish className="absolute left-4 top-4 h-24 w-24 text-gold/70" />
@@ -29,10 +28,9 @@ export function Hero({ onCTA }: { onCTA: () => void }) {
           <p className="text-lg tracking-[0.3em] uppercase text-ivory/90" style={{ fontFamily: "var(--font-display)" }}>{wedding.weddingDate}</p>
           <p className="text-sm tracking-[0.3em] text-ivory/70">{wedding.venue} · {wedding.city}</p>
         </motion.div>
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 1.3 }} className="mt-12">
-          <MagneticButton onClick={onCTA}>View Events</MagneticButton>
-        </motion.div>
       </motion.div>
-    </section>
+
+
+    </section >
   );
 }

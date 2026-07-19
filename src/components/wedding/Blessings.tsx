@@ -29,7 +29,7 @@ export function Blessings() {
         <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-32 bg-gradient-to-l from-ivory to-transparent" />
         <motion.div className="flex gap-6 w-max" animate={{ x: ["0%", "-50%"] }} transition={{ duration: 40, ease: "linear", repeat: Infinity }}>
           {loop.map((b, i) => (
-            <div key={i} className="w-80 shrink-0 rounded-2xl border border-gold/30 bg-white/80 p-6">
+            <div key={i} className="w-80 shrink-0 rounded-2xl border-2 border-gold/60 bg-white/80 p-6 shadow-[0_0_20px_rgba(212,175,55,0.3)]">
               <p className="italic text-burgundy" style={{ fontFamily: "var(--font-serif)" }}>"{b.msg}"</p>
               <p className="mt-4 text-xs uppercase tracking-[0.3em] text-gold" style={{ fontFamily: "var(--font-display)" }}>— {b.name}</p>
             </div>
