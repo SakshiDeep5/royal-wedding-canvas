@@ -4,10 +4,14 @@ import { X } from "lucide-react";
 import { SectionTitle } from "./SectionTitle";
 import { wedding } from "./data";
 type Fam = typeof wedding.families.bride;
+import { FloralCorner, AmbientGlow } from "./Ornaments";
 export function Families() {
   const [open, setOpen] = useState<Fam | null>(null);
   return (
-    <section id="families" className="relative bg-beige py-24 md:py-32">
+    <section id="families" className="relative paper-bg py-24 md:py-32">
+      <AmbientGlow intensity={0.1} />
+      <FloralCorner pos="tr" className="w-36 md:w-48 opacity-55" />
+      <FloralCorner pos="bl" className="w-36 md:w-48 opacity-55" />
       <div className="mx-auto max-w-6xl px-6">
         <SectionTitle eyebrow="With Blessings" title="Meet the Families" subtitle="Two families uniting into one." />
         <div className="mt-20 grid grid-cols-1 md:grid-cols-2 gap-10">

@@ -1,33 +1,71 @@
 import { motion } from "framer-motion";
-import { Sparkles, Flower2, Music, Heart, GlassWater, MapPin, Calendar, Clock, Shirt } from "lucide-react";
+import { MapPin, Clock, Shirt } from "lucide-react";
 import { SectionTitle } from "./SectionTitle";
 import { wedding } from "./data";
-const icons: Record<string, any> = { haldi: Sparkles, mehendi: Flower2, sangeet: Music, wedding: Heart, reception: GlassWater };
+import { FloralCorner, AmbientGlow, GoldenDustField, SectionDivider } from "./Ornaments";
+
 export function Events() {
   return (
-    <section id="events" className="relative bg-ivory py-24 md:py-32">
-      <div className="mx-auto max-w-7xl px-6">
-        <SectionTitle eyebrow="Celebrations" title="Wedding Events" subtitle="Join us as we celebrate every ritual with love and tradition." />
-        <div className="mt-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {wedding.events.map((e, i) => {
-            const Icon = icons[e.key] ?? Heart;
-            return (
-              <motion.article key={e.key} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.7, delay: i * 0.08 }}
-                className="group relative overflow-hidden rounded-3xl border-4 border-gold/30 bg-beige/80 p-8 backdrop-blur transition-all duration-500 hover:-translate-y-2 hover:scale-[1.02] hover:border-gold hover:shadow-[0_0_40px_rgba(212,175,55,0.6)]">
-                <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-maroon to-burgundy text-gold shadow-lg"><Icon className="h-7 w-7" /></div>
-                <h3 className="text-3xl text-burgundy" style={{ fontFamily: "var(--font-serif)" }}>{e.title}</h3>
-                <p className="mt-3 text-burgundy/70" style={{ fontFamily: "var(--font-serif)" }}>{e.desc}</p>
-                <ul className="mt-6 space-y-2 text-sm text-burgundy/80">
-                  <li className="flex items-center gap-2"><Calendar className="h-4 w-4 text-gold" /> {e.date}</li>
-                  <li className="flex items-center gap-2"><Clock className="h-4 w-4 text-gold" /> {e.time}</li>
-                  <li className="flex items-center gap-2"><MapPin className="h-4 w-4 text-gold" /> {e.venue}</li>
-                  {/* @ts-ignore */}
-                  {e.dressCode && <li className="flex items-center gap-2"><Shirt className="h-4 w-4 text-gold" /> {e.dressCode}</li>}
+    <section id="events" className="relative paper-bg py-24 md:py-32">
+      <AmbientGlow intensity={0.12} />
+      <GoldenDustField count={18} />
+      <FloralCorner pos="tl" className="w-40 md:w-56 opacity-60" />
+      <FloralCorner pos="tr" className="w-40 md:w-56 opacity-60" />
+
+      <div className="relative mx-auto max-w-7xl px-6">
+        <SectionTitle eyebrow="Join us for" title="The Wedding Celebrations" subtitle="Five days, five traditions — each a page from our love story." />
+
+        <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 md:gap-5">
+          {wedding.events.map((e, i) => (
+            <motion.article
+              key={e.key}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.7, delay: i * 0.08 }}
+              whileHover={{ y: -8, rotate: i % 2 ? 0.6 : -0.6 }}
+              className="group relative"
+            >
+              {/* stacked paper layer */}
+              <div aria-hidden className="absolute -inset-1 rounded-[20px] bg-blush/25 rotate-[1.2deg]" />
+              <div className="relative invitation-card rounded-[18px] px-5 py-7 text-center overflow-hidden">
+                {/* gold inner border */}
+                <div aria-hidden className="pointer-events-none absolute inset-3 rounded-[12px] border border-gold/45" />
+                <div aria-hidden className="pointer-events-none absolute inset-4 rounded-[10px] border border-gold/15" />
+
+                {/* subtle top scroll ornament */}
+                <svg viewBox="0 0 80 16" className="mx-auto h-4 w-20 text-gold" aria-hidden>
+                  <path d="M4 8 Q20 -2 40 8 Q60 18 76 8" fill="none" stroke="currentColor" strokeWidth="1" />
+                </svg>
+
+                <h3 className="mt-3 text-2xl italic text-maroon embossed-text" style={{ fontFamily: "var(--font-serif)" }}>{e.title}</h3>
+
+                <div className="relative mt-4 mx-auto h-28 w-28">
+                  <img src={e.icon} alt="" aria-hidden loading="lazy" width={256} height={256} className="h-full w-full object-contain drop-shadow-[0_6px_10px_rgba(78,16,39,0.15)] transition-transform duration-700 group-hover:scale-105" />
+                </div>
+
+                <p className="mt-4 text-[10px] uppercase tracking-[0.4em] text-burgundy/70" style={{ fontFamily: "var(--font-display)" }}>{e.date.split(" · ")[0]}</p>
+                <p className="mt-1 text-3xl text-maroon" style={{ fontFamily: "var(--font-serif)" }}>{e.date.split(" · ")[1]?.split(" ")[1] ?? ""}</p>
+                <p className="text-[10px] uppercase tracking-[0.4em] text-burgundy/70" style={{ fontFamily: "var(--font-display)" }}>{e.date.split(" · ")[1] ?? ""}</p>
+
+                <div className="my-4"><SectionDivider /></div>
+
+                <ul className="space-y-1.5 text-xs text-burgundy/85" style={{ fontFamily: "var(--font-serif)" }}>
+                  <li className="flex items-center justify-center gap-2"><Clock className="h-3.5 w-3.5 text-gold" /> {e.time}</li>
+                  <li className="flex items-center justify-center gap-2 text-center"><MapPin className="h-3.5 w-3.5 text-gold shrink-0" /> <span className="text-balance">{e.venue}</span></li>
                 </ul>
-                <a href={wedding.mapUrl} className="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-gold" style={{ fontFamily: "var(--font-display)" }}>View Location <MapPin className="h-3 w-3" /></a>
-              </motion.article>
-            );
-          })}
+
+                <div className="mt-4">
+                  <p className="text-[9px] uppercase tracking-[0.4em] text-gold" style={{ fontFamily: "var(--font-display)" }}>Dress Code</p>
+                  <p className="mt-1 text-sm italic text-burgundy" style={{ fontFamily: "var(--font-serif)" }}>{e.dressCode}</p>
+                </div>
+
+                <a href={wedding.mapUrl} className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-br from-maroon to-burgundy px-5 py-2 text-[10px] uppercase tracking-[0.35em] text-ivory shadow-md transition-all hover:shadow-[0_10px_30px_-8px_rgba(78,16,39,0.55)]" style={{ fontFamily: "var(--font-display)" }}>
+                  <MapPin className="h-3 w-3" /> View Details
+                </a>
+              </div>
+            </motion.article>
+          ))}
         </div>
       </div>
     </section>

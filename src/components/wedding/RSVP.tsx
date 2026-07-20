@@ -4,10 +4,15 @@ import { Heart } from "lucide-react";
 import { SectionTitle } from "./SectionTitle";
 import { MagneticButton } from "./MagneticButton";
 import { wedding } from "./data";
+import { FloralCorner, GoldenDustField, AmbientGlow } from "./Ornaments";
 export function RSVP() {
   const [accepted, setAccepted] = useState(false);
   return (
-    <section id="rsvp" className="relative bg-beige py-24 md:py-32">
+    <section id="rsvp" className="relative overflow-hidden paper-bg py-24 md:py-32">
+      <AmbientGlow intensity={0.12} />
+      <GoldenDustField count={14} />
+      <FloralCorner pos="tl" className="w-32 md:w-44 opacity-55" />
+      <FloralCorner pos="br" className="w-32 md:w-44 opacity-55" />
       <div className="mx-auto max-w-3xl px-6 text-center">
         <SectionTitle eyebrow="Your Presence" title="RSVP" subtitle={`Dear ${wedding.guestName}, your presence is our blessing.`} />
         <div className="mt-16">
