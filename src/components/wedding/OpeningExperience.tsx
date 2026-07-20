@@ -6,7 +6,7 @@ import { wedding } from "./data";
 export function OpeningExperience({ onEnter }: { onEnter: () => void }) {
   const [opening, setOpening] = useState(false);
   const [gone, setGone] = useState(false);
-  useEffect(() => { const t = setTimeout(() => setOpening(true), 2600); return () => clearTimeout(t); }, []);
+
   useEffect(() => {
     if (!opening) return;
     const t = setTimeout(() => { setGone(true); onEnter(); }, 2200);
@@ -56,13 +56,25 @@ export function OpeningExperience({ onEnter }: { onEnter: () => void }) {
             <div className="absolute left-6 top-1/2 -translate-y-1/2 text-gold/70"><Mandala className="h-56 w-56 md:h-72 md:w-72" /></div>
           </motion.div>
 
-          <motion.div className="relative z-10 text-center text-ivory px-6" initial={{ opacity: 0, y: 20 }} animate={{ opacity: opening ? 0 : 1, y: opening ? -20 : 0 }} transition={{ duration: 1.1 }}>
-            <motion.div initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.1, delay: 0.2 }}>
+          <motion.div className="relative z-10 flex flex-col items-center text-center text-ivory px-6" initial={{ opacity: 0, y: 20 }} animate={{ opacity: opening ? 0 : 1, y: opening ? -20 : 0 }} transition={{ duration: 1.1 }}>
+            {/* <motion.div initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.1, delay: 0.2 }}>
               <MonogramFrame initials={`${wedding.groomInitial} | ${wedding.brideInitial}`} className="h-32 w-32 md:h-40 md:w-40 mx-auto" />
-            </motion.div>
+            </motion.div> */}
             <p className="mt-8 text-[10px] md:text-xs uppercase tracking-[0.7em] text-gold" style={{ fontFamily: "var(--font-display)" }}>Shubh Vivah</p>
             <h1 className="mt-6 text-5xl md:text-7xl font-light" style={{ fontFamily: "var(--font-serif)" }}>{wedding.groomName} <span className="text-gold italic">&</span> {wedding.brideName}</h1>
-            <p className="mt-6 text-[10px] tracking-[0.6em] uppercase text-ivory/60" style={{ fontFamily: "var(--font-display)" }}>Opening the doors…</p>
+
+            <motion.button
+              onClick={() => setOpening(true)}
+              className="mt-12 relative h-16 w-16 group outline-none"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <div className="absolute inset-0 rounded-full transition-transform group-hover:scale-105" style={{ background: "radial-gradient(circle at 35% 30%, #A5324B, #6D071A 65%, #3a0510)", boxShadow: "0 8px 20px -6px rgba(78,16,39,0.55), inset -4px -6px 10px rgba(0,0,0,0.4), inset 4px 4px 8px rgba(255,180,180,0.15)" }} />
+              <div className="absolute inset-0 grid place-items-center text-gold/90" style={{ fontFamily: "var(--font-display)" }}>
+                <span className="text-lg tracking-widest">{wedding.groomInitial}&amp;{wedding.brideInitial}</span>
+              </div>
+              <p className="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] tracking-[0.6em] uppercase text-ivory/60" style={{ fontFamily: "var(--font-display)" }}>Click to Open</p>
+            </motion.button>
           </motion.div>
         </motion.div>
       )}

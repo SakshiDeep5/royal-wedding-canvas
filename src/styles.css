@@ -262,3 +262,6 @@ html, body { background: var(--color-ivory); color: var(--color-burgundy); }
     color: var(--color-foreground);
   }
 }
+
+.preserve-3d { transform-style: preserve-3d; }
+.backface-hidden { backface-visibility: hidden; }

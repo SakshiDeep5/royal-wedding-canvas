@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { GoldenDustField, FloralCorner, PalaceSilhouette, MonogramFrame, AmbientGlow, SectionDivider } from "./Ornaments";
 import { MagneticButton } from "./MagneticButton";
 import { wedding } from "./data";
+import ganeshaImg from "../../assets/ganesha.png";
 
 export function WelcomeScreen({ onEnter }: { onEnter: () => void }) {
   return (
@@ -10,70 +11,72 @@ export function WelcomeScreen({ onEnter }: { onEnter: () => void }) {
       <GoldenDustField count={26} />
       <PalaceSilhouette className="opacity-30" opacity={0.3} />
 
-      <div className="relative z-10 mx-auto flex min-h-screen max-w-6xl items-center justify-center px-4 py-16 md:py-24">
+      <div className="relative z-10 mx-auto flex min-h-[100dvh] max-w-6xl items-center justify-center px-4 py-8 md:py-12">
         {/* Layered invitation card */}
-        <div className="relative w-full max-w-3xl">
-          {/* Back paper layers */}
-          <div aria-hidden className="absolute -inset-x-3 -inset-y-2 rounded-[28px] bg-blush/40 rotate-[-1.5deg] shadow-xl" />
-          <div aria-hidden className="absolute -inset-x-1 -inset-y-1 rounded-[26px] bg-warm-white rotate-[0.8deg] shadow-lg" />
+        <div className="relative w-full max-w-2xl">
+          {/* Back paper layers with layered shadows */}
+          <div aria-hidden className="absolute -inset-x-3 -inset-y-2 rounded-[28px] bg-[#EBE1D5] rotate-[-1.5deg] shadow-[0_20px_50px_-12px_rgba(0,0,0,0.5)]" />
+          <div aria-hidden className="absolute -inset-x-1 -inset-y-1 rounded-[26px] bg-[#F4E9DC] rotate-[0.8deg] shadow-[0_15px_30px_-10px_rgba(0,0,0,0.4)]" />
 
           <motion.div
             initial={{ opacity: 0, y: 40, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-            className="relative invitation-card rounded-[24px] px-6 py-14 md:px-16 md:py-20 text-center"
+            className="relative invitation-card rounded-[24px] px-6 py-10 md:px-12 md:py-14 text-center shadow-[0_10px_40px_-10px_rgba(0,0,0,0.3)] bg-[#FDFBF7]"
           >
-            <FloralCorner pos="tl" className="w-40 md:w-64 -translate-x-4 -translate-y-4" opacity={0.95} />
-            <FloralCorner pos="br" className="w-40 md:w-64 translate-x-4 translate-y-4" opacity={0.9} />
+            {/* Shimmering border */}
+            <div className="absolute inset-0 rounded-[24px] overflow-hidden pointer-events-none">
+               <div className="absolute inset-[-50%] bg-[conic-gradient(from_0deg,transparent_0_340deg,rgba(212,175,55,0.4)_360deg)] animate-[spin_8s_linear_infinite]" />
+               <div className="absolute inset-[2px] rounded-[22px] bg-[#FDFBF7]" />
+            </div>
+
+            {/* Overlapping Floral Corners */}
+            <FloralCorner pos="tl" className="w-32 md:w-48 -translate-x-8 -translate-y-8 absolute top-0 left-0 z-20 drop-shadow-xl" opacity={0.95} />
+            <FloralCorner pos="br" className="w-32 md:w-48 translate-x-8 translate-y-8 absolute bottom-0 right-0 z-20 drop-shadow-xl" opacity={0.9} />
 
             {/* Gold inner border */}
-            <div aria-hidden className="pointer-events-none absolute inset-4 md:inset-6 rounded-[18px] border border-gold/40" />
-            <div aria-hidden className="pointer-events-none absolute inset-6 md:inset-8 rounded-[14px] border border-gold/15" />
+            <div aria-hidden className="pointer-events-none absolute inset-4 md:inset-5 rounded-[18px] border border-gold/40 z-10" />
+            <div aria-hidden className="pointer-events-none absolute inset-5 md:inset-6 rounded-[14px] border border-gold/15 z-10" />
 
-            <div className="relative z-10">
-              <motion.div initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.1, delay: 0.2 }}>
-                <MonogramFrame initials={`${wedding.groomInitial} | ${wedding.brideInitial}`} className="h-24 w-24 md:h-32 md:w-32 mx-auto" />
+            <div className="relative z-10 flex flex-col items-center">
+              
+              {/* Ganesha */}
+              <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.1 }} className="mb-4 relative">
+                <div className="absolute inset-0 rounded-full border border-gold/40 scale-110 shadow-[0_0_15px_rgba(212,175,55,0.2)]" />
+                <img src={ganeshaImg} alt="Lord Ganesha" className="w-12 h-12 md:w-16 md:h-16 object-contain opacity-90" />
               </motion.div>
 
-              <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.6 }} className="mt-6 text-[10px] md:text-xs uppercase tracking-[0.5em] text-burgundy/70" style={{ fontFamily: "var(--font-display)" }}>
+              <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.6 }} className="mt-2 text-[9px] md:text-[10px] uppercase tracking-[0.5em] text-burgundy/70" style={{ fontFamily: "var(--font-display)" }}>
                 Together with their families
               </motion.p>
 
-              <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.75 }} className="mt-4 text-5xl md:text-7xl italic gold-text leading-[1.05] embossed-text" style={{ fontFamily: "var(--font-serif)" }}>
-                {wedding.groomName} <span className="not-italic text-rose-gold">&</span> {wedding.brideName}
+              <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.75 }} className="mt-3 text-4xl md:text-6xl italic gold-text leading-[1.05] embossed-text" style={{ fontFamily: "var(--font-serif)" }}>
+                {wedding.groomName} <span className="not-italic text-rose-gold text-3xl md:text-4xl">&</span> {wedding.brideName}
               </motion.h1>
 
-              <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.95 }} className="mt-5 text-[10px] md:text-xs uppercase tracking-[0.5em] text-burgundy/70" style={{ fontFamily: "var(--font-display)" }}>
+              <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.95 }} className="mt-4 text-[9px] md:text-[10px] uppercase tracking-[0.5em] text-burgundy/70" style={{ fontFamily: "var(--font-display)" }}>
                 invite you to celebrate their wedding
               </motion.p>
 
-              <motion.p initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.9, delay: 1.1 }} className="mt-6 text-4xl md:text-5xl text-maroon tracking-[0.15em]" style={{ fontFamily: "var(--font-serif)" }}>
+              <motion.p initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.9, delay: 1.1 }} className="mt-4 text-3xl md:text-4xl text-maroon tracking-[0.15em]" style={{ fontFamily: "var(--font-serif)" }}>
                 {wedding.weddingDateShort}
               </motion.p>
-              <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 1.25 }} className="mt-2 text-xs uppercase tracking-[0.45em] text-burgundy/70" style={{ fontFamily: "var(--font-display)" }}>
+              <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 1.25 }} className="mt-2 text-[10px] uppercase tracking-[0.45em] text-burgundy/70" style={{ fontFamily: "var(--font-display)" }}>
                 {wedding.city}
               </motion.p>
 
-              <div className="mt-8"><SectionDivider label={wedding.hashtag} /></div>
+              <div className="mt-5 w-3/4"><SectionDivider label={wedding.hashtag} /></div>
 
-              <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 1.5 }} className="mt-6">
-                <p className="text-[10px] uppercase tracking-[0.45em] text-gold" style={{ fontFamily: "var(--font-display)" }}>Welcome</p>
-                <p className="mt-2 text-2xl italic text-burgundy" style={{ fontFamily: "var(--font-serif)" }}>Dear {wedding.guestName}</p>
+              <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 1.5 }} className="mt-4">
+                <p className="text-[9px] uppercase tracking-[0.45em] text-gold" style={{ fontFamily: "var(--font-display)" }}>Welcome</p>
+                <p className="mt-1 text-xl md:text-2xl italic text-burgundy" style={{ fontFamily: "var(--font-serif)" }}>Dear {wedding.guestName}</p>
               </motion.div>
 
-              {/* Wax seal + string */}
-              <motion.div initial={{ opacity: 0, scale: 0.4 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7, delay: 1.7 }} className="relative mx-auto mt-10 h-16 w-16">
-                <div className="absolute inset-0 rounded-full" style={{ background: "radial-gradient(circle at 35% 30%, #A5324B, #6D071A 65%, #3a0510)", boxShadow: "0 8px 20px -6px rgba(78,16,39,0.55), inset -4px -6px 10px rgba(0,0,0,0.4), inset 4px 4px 8px rgba(255,180,180,0.15)" }} />
-                <div className="absolute inset-0 grid place-items-center text-gold/90" style={{ fontFamily: "var(--font-display)" }}>
-                  <span className="text-lg tracking-widest">{wedding.groomInitial}&amp;{wedding.brideInitial}</span>
-                </div>
-              </motion.div>
-
-              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 1.9 }} className="mt-10">
+              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 1.9 }} className="mt-6">
                 <MagneticButton onClick={onEnter}>Open Invitation</MagneticButton>
               </motion.div>
 
-              <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.7, delay: 2.1 }} className="mt-4 text-[10px] tracking-[0.5em] uppercase text-burgundy/50" style={{ fontFamily: "var(--font-display)" }}>
+              <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.7, delay: 2.1 }} className="mt-4 text-[9px] tracking-[0.5em] uppercase text-burgundy/50" style={{ fontFamily: "var(--font-display)" }}>
                 Scroll to unfold ↓
               </motion.p>
             </div>

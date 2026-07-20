@@ -2,11 +2,11 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { SectionTitle } from "./SectionTitle";
 const seed = [
-  { name: "{Guest-Name}", msg: "{Blessing-Message}" },
-  { name: "{Guest-Name}", msg: "{Blessing-Message}" },
-  { name: "{Guest-Name}", msg: "{Blessing-Message}" },
-  { name: "{Guest-Name}", msg: "{Blessing-Message}" },
-  { name: "{Guest-Name}", msg: "{Blessing-Message}" },
+  { name: "Aunt Priya & Uncle Ravi", msg: "Wishing you both a lifetime of endless joy, love, and laughter. God bless!" },
+  { name: "Rahul Sharma", msg: "So happy for you two! Can't wait to dance at the Sangeet. Best wishes!" },
+  { name: "The Kapoor Family", msg: "May your journey together be as beautiful and magical as this wedding." },
+  { name: "Sneha & Amit", msg: "To a lifetime of beautiful moments and memories. Congratulations!" },
+  { name: "Grandma", msg: "My heartfelt blessings to my dear grandchildren. May you always find happiness in each other." },
 ];
 export function Blessings() {
   const [list, setList] = useState(seed);
