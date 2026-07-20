@@ -2,9 +2,13 @@ import { motion } from "framer-motion";
 import { Phone, Mail, MapPin } from "lucide-react";
 import { SectionTitle } from "./SectionTitle";
 import { wedding } from "./data";
+import { FloralCorner, AmbientGlow } from "./Ornaments";
 export function Contact() {
   return (
-    <section id="contact" className="relative bg-beige py-24 md:py-32">
+    <section id="contact" className="relative paper-bg py-24 md:py-32">
+      <AmbientGlow intensity={0.1} />
+      <FloralCorner pos="tl" className="w-32 md:w-44 opacity-55" />
+      <FloralCorner pos="br" className="w-32 md:w-44 opacity-55" />
       <div className="mx-auto max-w-6xl px-6">
         <SectionTitle eyebrow="Get in Touch" title="Contact & Location" subtitle="Our coordinators are here to help." />
         <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-6">

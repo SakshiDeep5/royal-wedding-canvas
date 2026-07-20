@@ -2,7 +2,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
 const links = [
-  { id: "hero", label: "Home" }, { id: "story", label: "Story" }, { id: "events", label: "Events" },
+  { id: "hero", label: "Home" }, { id: "save-the-date", label: "Save Date" }, { id: "story", label: "Story" }, { id: "events", label: "Events" },
   { id: "families", label: "Family" }, { id: "gallery", label: "Gallery" }, { id: "countdown", label: "Countdown" },
   { id: "rsvp", label: "RSVP" }, { id: "contact", label: "Contact" },
 ];
