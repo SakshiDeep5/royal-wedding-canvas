@@ -1,9 +1,15 @@
 import { motion } from "framer-motion";
 import { SectionTitle } from "./SectionTitle";
 import { wedding } from "./data";
+import { FloralCorner, AmbientGlow, GoldenDustField, PeacockFeather } from "./Ornaments";
 export function LoveStory() {
   return (
-    <section id="story" className="relative bg-beige py-24 md:py-32">
+    <section id="story" className="relative paper-bg py-24 md:py-32">
+      <AmbientGlow intensity={0.1} />
+      <GoldenDustField count={14} />
+      <FloralCorner pos="tl" className="w-36 md:w-48 opacity-55" />
+      <FloralCorner pos="br" className="w-36 md:w-48 opacity-55" />
+      <PeacockFeather className="right-4 top-24 w-16 md:w-24 opacity-40 hidden md:block" />
       <div className="mx-auto max-w-6xl px-6">
         <SectionTitle eyebrow="Our Journey" title="Love Story" subtitle="Every love story is beautiful, but ours is our favourite." />
         <div className="relative mt-20">

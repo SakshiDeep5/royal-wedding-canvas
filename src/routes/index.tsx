@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { OpeningExperience } from "@/components/wedding/OpeningExperience";
 import { WelcomeScreen } from "@/components/wedding/WelcomeScreen";
+import { SaveTheDate } from "@/components/wedding/SaveTheDate";
 import { Hero } from "@/components/wedding/Hero";
 import { LoveStory } from "@/components/wedding/LoveStory";
 import { Events } from "@/components/wedding/Events";
@@ -31,6 +32,7 @@ function Index() {
         <>
           <Nav />
           <Hero onCTA={() => scrollTo("events")} />
+          <SaveTheDate />
           <LoveStory />
           <Events />
           <Families />
