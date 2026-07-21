@@ -14,7 +14,6 @@ import { Blessings } from "@/components/wedding/Blessings";
 import { Contact } from "@/components/wedding/Contact";
 import { Footer } from "@/components/wedding/Footer";
 import { ClosingExperience } from "@/components/wedding/ClosingExperience";
-import { Nav } from "@/components/wedding/Nav";
 import { useLenis } from "@/hooks/useLenis";
 
 export const Route = createFileRoute("/")({ component: Index });
@@ -30,7 +29,6 @@ function Index() {
         <WelcomeScreen onEnter={() => { setOpened(true); setTimeout(() => scrollTo("hero"), 100); }} />
       ) : (
         <>
-          <Nav />
           <Hero onCTA={() => scrollTo("events")} />
           <SaveTheDate />
           <LoveStory />
