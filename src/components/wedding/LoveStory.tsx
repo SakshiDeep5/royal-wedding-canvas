@@ -15,6 +15,8 @@ export function LoveStory() {
   return (
     <section id="story" className="relative paper-bg py-24 md:py-32">
       <AmbientGlow intensity={0.1} />
+      {/* Additional soft background ornamentation */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 opacity-30 mandala-bg" />
       <GoldenDustField count={14} />
       <FloralCorner pos="tl" className="w-36 md:w-48 opacity-55" />
       <FloralCorner pos="br" className="w-36 md:w-48 opacity-55" />
@@ -24,8 +26,17 @@ export function LoveStory() {
         <SectionTitle eyebrow="Our Journey" title="Love Story" subtitle="Every love story is beautiful, but ours is our favourite." />
         
         <div className="relative mt-16 mx-auto max-w-4xl perspective-[2000px]">
+          {/* Outer glow halo */}
+          <div aria-hidden className="absolute -inset-6 rounded-[20px] pointer-events-none" style={{
+            background: "radial-gradient(ellipse at center, rgba(212,175,55,0.35), transparent 65%)",
+            filter: "blur(24px)",
+            animation: "gold-glow-pulse 6s ease-in-out infinite",
+          }} />
           {/* Scrapbook Background */}
-          <div className="relative w-full aspect-[3/4] md:aspect-[16/10] bg-[#F5EAD6] rounded-xl shadow-2xl overflow-hidden" style={{ boxShadow: "inset 0 0 50px rgba(100,50,0,0.1), 0 20px 50px -10px rgba(0,0,0,0.3)" }}>
+          <div className="relative w-full aspect-[3/4] md:aspect-[16/10] bg-[#F5EAD6] rounded-xl overflow-hidden border-2 border-gold/60" style={{ boxShadow: "inset 0 0 60px rgba(100,50,0,0.12), 0 0 0 6px rgba(255,253,248,0.7), 0 0 0 7px rgba(212,175,55,0.5), 0 25px 60px -10px rgba(78,16,39,0.35), 0 0 40px rgba(212,175,55,0.25)" }}>
+            {/* Inner gold hairline frame */}
+            <div aria-hidden className="pointer-events-none absolute inset-2 rounded-lg border border-gold/40" />
+            <div aria-hidden className="pointer-events-none absolute inset-3 rounded-md border border-gold/15" />
             
             {/* Book Spine */}
             <div className="absolute left-1/2 top-0 bottom-0 w-8 -translate-x-1/2 bg-gradient-to-r from-transparent via-[#dcbca0] to-transparent opacity-50 z-20 hidden md:block" />

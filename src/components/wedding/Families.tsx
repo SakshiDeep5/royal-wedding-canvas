@@ -15,16 +15,36 @@ export function Families() {
       <div className="mx-auto max-w-6xl px-6">
         <SectionTitle eyebrow="With Blessings" title="Meet the Families" subtitle="Two families uniting into one." />
         <div className="mt-20 grid grid-cols-1 md:grid-cols-2 gap-10">
-          {[wedding.families.bride, wedding.families.groom].map((f) => (
-            <motion.button key={f.title} onClick={() => setOpen(f)} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} whileHover={{ y: -6 }} className="group relative overflow-hidden rounded-3xl border-4 border-gold bg-white text-left shadow-lg hover:shadow-[0_0_40px_rgba(212,175,55,0.6)] transition-all duration-500">
+          {[wedding.families.bride, wedding.families.groom].map((f, i) => (
+            <motion.button
+              key={f.title}
+              onClick={() => setOpen(f)}
+              initial={{ opacity: 0, y: 60, scale: 0.94 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.9, delay: i * 0.15, ease: [0.16, 1, 0.3, 1] }}
+              whileHover={{ y: -10, scale: 1.02, rotate: i % 2 ? 0.5 : -0.5 }}
+              className="group relative overflow-hidden rounded-3xl bg-white text-left transition-all duration-500 gold-glow"
+              style={{ boxShadow: "0 0 0 1px rgba(212,175,55,0.6), 0 0 0 6px rgba(255,253,248,0.9), 0 0 0 7px rgba(212,175,55,0.5), 0 25px 60px -15px rgba(78,16,39,0.35)" }}
+            >
+              {/* Glowing border ring on hover */}
+              <div aria-hidden className="pointer-events-none absolute -inset-1 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" style={{
+                background: "radial-gradient(ellipse at center, rgba(212,175,55,0.5), transparent 70%)",
+                filter: "blur(18px)",
+              }} />
               <div className="aspect-[3/2] overflow-hidden">
-                <img src={f.photo} alt={f.title} loading="lazy" width={800} height={1000} className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-110" />
+                <img src={f.photo} alt={f.title} loading="lazy" width={800} height={1000} className="h-full w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-110" />
               </div>
-              <div className="absolute inset-0 bg-gradient-to-t from-burgundy/90 via-burgundy/20 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-burgundy/95 via-burgundy/30 to-transparent" />
+              {/* Sweeping gold shimmer */}
+              <div aria-hidden className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700" style={{
+                background: "linear-gradient(115deg, transparent 30%, rgba(255,253,248,0.35) 50%, transparent 70%)",
+                mixBlendMode: "screen",
+              }} />
               <div className="absolute bottom-0 left-0 right-0 p-8 text-ivory">
                 <p className="text-xs uppercase tracking-[0.4em] text-gold" style={{ fontFamily: "var(--font-display)" }}>Family</p>
-                <h3 className="mt-2 text-4xl" style={{ fontFamily: "var(--font-serif)" }}>{f.title}</h3>
-                <p className="mt-2 text-sm text-ivory/70">Tap to meet the family →</p>
+                <h3 className="mt-2 text-4xl transition-transform duration-500 group-hover:translate-x-1" style={{ fontFamily: "var(--font-serif)" }}>{f.title}</h3>
+                <p className="mt-2 text-sm text-ivory/80 opacity-80 group-hover:opacity-100 transition-opacity">Tap to meet the family →</p>
               </div>
             </motion.button>
           ))}

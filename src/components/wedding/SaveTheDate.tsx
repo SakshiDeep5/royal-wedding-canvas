@@ -4,7 +4,7 @@ import { wedding } from "./data";
 
 export function SaveTheDate() {
   return (
-    <section id="save-the-date" className="relative overflow-hidden paper-bg py-24 md:py-32">
+    <section id="save-the-date" className="relative overflow-hidden paper-bg mandala-bg py-24 md:py-32">
       <AmbientGlow intensity={0.15} />
       <GoldenDustField count={22} />
       <FloralCorner pos="tl" className="w-40 md:w-56 opacity-70" />
@@ -16,17 +16,30 @@ export function SaveTheDate() {
         <motion.div initial={{ opacity: 0, scale: 0.8 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.4 }} className="mt-6"><SectionDivider /></motion.div>
       </div>
 
-      <div className="relative mx-auto mt-16 max-w-2xl px-4">
+      <div className="relative mx-auto mt-16 max-w-2xl px-4 group/std">
+        {/* Outer glow halo */}
+        <div aria-hidden className="absolute -inset-8 rounded-[32px] pointer-events-none opacity-70 group-hover/std:opacity-100 transition-opacity duration-700" style={{
+          background: "radial-gradient(ellipse at center, rgba(212,175,55,0.45), transparent 60%)",
+          filter: "blur(22px)",
+          animation: "gold-glow-pulse 5s ease-in-out infinite",
+        }} />
         {/* Revealed invitation */}
         <motion.div
           initial={{ opacity: 0, y: 40, scale: 0.95 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-          className="relative w-full aspect-[4/5] md:aspect-[16/11] invitation-card rounded-[18px] flex flex-col items-center justify-center text-center px-6 py-10 shadow-2xl"
+          whileHover={{ y: -8, scale: 1.015 }}
+          className="relative w-full aspect-[4/5] md:aspect-[16/11] invitation-card gold-glow rounded-[18px] flex flex-col items-center justify-center text-center px-6 py-10 shadow-2xl transition-shadow duration-500"
         >
-          <div aria-hidden className="pointer-events-none absolute inset-3 md:inset-4 rounded-[14px] border border-gold/40" />
-          <div aria-hidden className="pointer-events-none absolute inset-4 md:inset-6 rounded-[10px] border border-gold/15" />
+          {/* Ornate double frame */}
+          <div aria-hidden className="pointer-events-none absolute inset-3 md:inset-4 rounded-[14px] border border-gold/60" />
+          <div aria-hidden className="pointer-events-none absolute inset-4 md:inset-6 rounded-[10px] border border-gold/25" />
+          {/* Corner ornaments */}
+          <svg aria-hidden viewBox="0 0 60 60" className="absolute top-2 left-2 w-10 h-10 text-gold/80"><path d="M4 4 L28 4 M4 4 L4 28 M4 4 Q20 8 24 24" fill="none" stroke="currentColor" strokeWidth="1"/><circle cx="10" cy="10" r="1.6" fill="currentColor"/></svg>
+          <svg aria-hidden viewBox="0 0 60 60" className="absolute top-2 right-2 w-10 h-10 text-gold/80 -scale-x-100"><path d="M4 4 L28 4 M4 4 L4 28 M4 4 Q20 8 24 24" fill="none" stroke="currentColor" strokeWidth="1"/><circle cx="10" cy="10" r="1.6" fill="currentColor"/></svg>
+          <svg aria-hidden viewBox="0 0 60 60" className="absolute bottom-2 left-2 w-10 h-10 text-gold/80 -scale-y-100"><path d="M4 4 L28 4 M4 4 L4 28 M4 4 Q20 8 24 24" fill="none" stroke="currentColor" strokeWidth="1"/><circle cx="10" cy="10" r="1.6" fill="currentColor"/></svg>
+          <svg aria-hidden viewBox="0 0 60 60" className="absolute bottom-2 right-2 w-10 h-10 text-gold/80 -scale-100"><path d="M4 4 L28 4 M4 4 L4 28 M4 4 Q20 8 24 24" fill="none" stroke="currentColor" strokeWidth="1"/><circle cx="10" cy="10" r="1.6" fill="currentColor"/></svg>
           
           <Lotus className="absolute top-6 md:top-8 left-1/2 -translate-x-1/2 w-14 h-14 opacity-90" />
           

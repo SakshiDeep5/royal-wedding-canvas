@@ -5,6 +5,23 @@ import { SectionTitle } from "./SectionTitle";
 import { wedding } from "./data";
 import { FloralCorner, AmbientGlow, GoldenDustField } from "./Ornaments";
 
+function CornerFrame({ pos }: { pos: "tl" | "tr" | "bl" | "br" }) {
+  const rotate = { tl: "", tr: "-scale-x-100", bl: "-scale-y-100", br: "-scale-100" }[pos];
+  const place = { tl: "top-3 left-3", tr: "top-3 right-3", bl: "bottom-3 left-3", br: "bottom-3 right-3" }[pos];
+  return (
+    <svg aria-hidden viewBox="0 0 90 90" className={`pointer-events-none absolute ${place} w-14 h-14 md:w-20 md:h-20 text-gold z-20 drop-shadow-[0_0_6px_rgba(212,175,55,0.7)] ${rotate}`}>
+      <g fill="none" stroke="currentColor" strokeWidth="1.2">
+        <path d="M6 6 L46 6 M6 6 L6 46" />
+        <path d="M6 6 Q34 12 40 40" opacity="0.6" />
+        <path d="M12 12 Q22 20 28 30" opacity="0.5" />
+        <circle cx="14" cy="14" r="2.2" fill="currentColor" />
+        <path d="M20 6 Q26 12 20 18 Q14 12 20 6 Z" fill="currentColor" opacity="0.4" />
+        <path d="M6 20 Q12 26 18 20 Q12 14 6 20 Z" fill="currentColor" opacity="0.4" />
+      </g>
+    </svg>
+  );
+}
+
 const captions = [
   "Where it all began",
   "Golden hour, together",
@@ -66,7 +83,12 @@ export function Gallery() {
         />
 
         {/* Main Viewer Card */}
-        <div className="mt-12 md:mt-16 rounded-[24px] overflow-hidden bg-white/60 backdrop-blur-md border border-gold/30 shadow-[0_30px_80px_-20px_rgba(78,16,39,0.35),0_0_0_1px_rgba(212,175,55,0.1)]">
+        <div className="relative mt-12 md:mt-16 rounded-[24px] overflow-hidden bg-white/60 backdrop-blur-md border border-gold/30 shadow-[0_30px_80px_-20px_rgba(78,16,39,0.35),0_0_0_1px_rgba(212,175,55,0.1)]">
+          {/* Decorative corner frames */}
+          <CornerFrame pos="tl" />
+          <CornerFrame pos="tr" />
+          <CornerFrame pos="bl" />
+          <CornerFrame pos="br" />
 
           {/* Featured Image — locked 16:9 aspect */}
           <div className="relative w-full" style={{ paddingBottom: "60%" }}>
@@ -173,27 +195,6 @@ export function Gallery() {
           </div>
         </div>
 
-        {/* Main prev/next navigation */}
-        <div className="flex justify-center gap-4 mt-6">
-          <button
-            onClick={() => goTo(Math.max(0, activeIdx - 1))}
-            disabled={activeIdx === 0}
-            aria-label="Previous image"
-            className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/70 border border-gold/30 text-burgundy text-xs uppercase tracking-[0.3em] hover:bg-gold hover:text-white hover:border-gold disabled:opacity-30 disabled:hover:bg-white/70 disabled:hover:text-burgundy disabled:hover:border-gold/30 transition-all shadow-sm backdrop-blur-sm"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            <ChevronLeft className="w-4 h-4" /> Prev
-          </button>
-          <button
-            onClick={() => goTo(Math.min(imgs.length - 1, activeIdx + 1))}
-            disabled={activeIdx === imgs.length - 1}
-            aria-label="Next image"
-            className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/70 border border-gold/30 text-burgundy text-xs uppercase tracking-[0.3em] hover:bg-gold hover:text-white hover:border-gold disabled:opacity-30 disabled:hover:bg-white/70 disabled:hover:text-burgundy disabled:hover:border-gold/30 transition-all shadow-sm backdrop-blur-sm"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            Next <ChevronRight className="w-4 h-4" />
-          </button>
-        </div>
       </div>
 
       <style>{`

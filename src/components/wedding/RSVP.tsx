@@ -72,8 +72,8 @@ export function RSVP() {
 
     setShowOverlay(true);
     setPhase("cracking");
-    setTimeout(() => setPhase("opening"), 1000);
-    setTimeout(() => setPhase("revealed"), 2400);
+    setTimeout(() => setPhase("opening"), 250);
+    setTimeout(() => setPhase("revealed"), 700);
   };
 
   const handleClose = () => {
