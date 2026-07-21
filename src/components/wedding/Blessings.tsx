@@ -33,7 +33,7 @@ export function Blessings() {
   };
 
   return (
-    <section id="blessings" className="relative overflow-hidden bg-ivory py-24 md:py-32">
+    <section id="blessings" className="relative overflow-hidden bg-ivory py-20 md:py-24">
       <div aria-hidden className="pointer-events-none absolute inset-0 opacity-25 mandala-bg" />
       <div className="relative mx-auto max-w-4xl px-6">
         <SectionTitle eyebrow="Shower Us With" title="Blessings" subtitle="Leave your wishes and blessings for the couple." />
@@ -107,7 +107,7 @@ export function Blessings() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 whileHover={{ y: -6 }}
-                className="relative w-72 md:w-80 shrink-0 snap-center rounded-2xl border border-gold/60 bg-white p-6 gold-glow"
+                className="relative w-72 md:w-80 shrink-0 snap-center rounded-2xl border border-gold/60 bg-white p-6 gold-glow flex flex-col h-full"
               >
                 <div aria-hidden className="pointer-events-none absolute inset-2 rounded-xl border border-gold/20" />
                 <p className="italic text-burgundy leading-relaxed" style={{ fontFamily: "var(--font-serif)" }}>
@@ -122,7 +122,7 @@ export function Blessings() {
                     Read more →
                   </button>
                 )}
-                <p className="mt-4 text-xs uppercase tracking-[0.3em] text-gold" style={{ fontFamily: "var(--font-display)" }}>— {b.name}</p>
+                <p className="mt-auto pt-4 text-xs uppercase tracking-[0.3em] text-gold" style={{ fontFamily: "var(--font-display)" }}>— {b.name}</p>
               </motion.div>
             );
           })}

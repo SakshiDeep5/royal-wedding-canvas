@@ -8,13 +8,13 @@ import { FloralCorner, AmbientGlow } from "./Ornaments";
 export function Families() {
   const [open, setOpen] = useState<Fam | null>(null);
   return (
-    <section id="families" className="relative paper-bg py-24 md:py-32">
+    <section id="families" className="relative paper-bg py-20 md:py-24">
       <AmbientGlow intensity={0.1} />
       <FloralCorner pos="tr" className="w-36 md:w-48 opacity-55" />
       <FloralCorner pos="bl" className="w-36 md:w-48 opacity-55" />
       <div className="mx-auto max-w-6xl px-6">
         <SectionTitle eyebrow="With Blessings" title="Meet the Families" subtitle="Two families uniting into one." />
-        <div className="mt-20 grid grid-cols-1 md:grid-cols-2 gap-10">
+        <div className="mt-12 md:mt-16 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 items-stretch">
           {[wedding.families.bride, wedding.families.groom].map((f, i) => (
             <motion.button
               key={f.title}
@@ -24,7 +24,7 @@ export function Families() {
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.9, delay: i * 0.15, ease: [0.16, 1, 0.3, 1] }}
               whileHover={{ y: -10, scale: 1.02, rotate: i % 2 ? 0.5 : -0.5 }}
-              className="group relative overflow-hidden rounded-3xl bg-white text-left transition-all duration-500 gold-glow"
+              className="group relative overflow-hidden rounded-3xl bg-white text-left transition-all duration-500 gold-glow h-full flex flex-col w-full min-h-[400px]"
               style={{ boxShadow: "0 0 0 1px rgba(212,175,55,0.6), 0 0 0 6px rgba(255,253,248,0.9), 0 0 0 7px rgba(212,175,55,0.5), 0 25px 60px -15px rgba(78,16,39,0.35)" }}
             >
               {/* Glowing border ring on hover */}
@@ -32,8 +32,8 @@ export function Families() {
                 background: "radial-gradient(ellipse at center, rgba(212,175,55,0.5), transparent 70%)",
                 filter: "blur(18px)",
               }} />
-              <div className="aspect-[3/2] overflow-hidden">
-                <img src={f.photo} alt={f.title} loading="lazy" width={800} height={1000} className="h-full w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-110" />
+              <div className="flex-1 w-full overflow-hidden">
+                <img src={f.photo} alt={f.title} loading="lazy" decoding="async" width={800} height={1000} className="h-full w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-110" />
               </div>
               <div className="absolute inset-0 bg-gradient-to-t from-burgundy/95 via-burgundy/30 to-transparent" />
               {/* Sweeping gold shimmer */}

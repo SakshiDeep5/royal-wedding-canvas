@@ -4,7 +4,7 @@ import { wedding } from "./data";
 
 export function SaveTheDate() {
   return (
-    <section id="save-the-date" className="relative overflow-hidden paper-bg mandala-bg py-24 md:py-32">
+    <section id="save-the-date" className="relative overflow-hidden paper-bg mandala-bg py-20 md:py-24">
       <AmbientGlow intensity={0.15} />
       <GoldenDustField count={22} />
       <FloralCorner pos="tl" className="w-40 md:w-56 opacity-70" />
@@ -16,7 +16,7 @@ export function SaveTheDate() {
         <motion.div initial={{ opacity: 0, scale: 0.8 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.4 }} className="mt-6"><SectionDivider /></motion.div>
       </div>
 
-      <div className="relative mx-auto mt-16 max-w-2xl px-4 group/std">
+      <div className="relative mx-auto mt-10 md:mt-16 w-[92%] max-w-2xl group/std flex justify-center">
         {/* Outer glow halo */}
         <div aria-hidden className="absolute -inset-8 rounded-[32px] pointer-events-none opacity-70 group-hover/std:opacity-100 transition-opacity duration-700" style={{
           background: "radial-gradient(ellipse at center, rgba(212,175,55,0.45), transparent 60%)",
@@ -30,7 +30,7 @@ export function SaveTheDate() {
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
           whileHover={{ y: -8, scale: 1.015 }}
-          className="relative w-full aspect-[4/5] md:aspect-[16/11] invitation-card gold-glow rounded-[18px] flex flex-col items-center justify-center text-center px-6 py-10 shadow-2xl transition-shadow duration-500"
+          className="relative w-full h-auto min-h-[380px] md:aspect-[16/11] invitation-card gold-glow rounded-[18px] flex flex-col items-center justify-center text-center px-4 py-12 shadow-2xl transition-shadow duration-500"
         >
           {/* Ornate double frame */}
           <div aria-hidden className="pointer-events-none absolute inset-3 md:inset-4 rounded-[14px] border border-gold/60" />
@@ -45,8 +45,8 @@ export function SaveTheDate() {
           
           <div className="mt-12 md:mt-16 z-10">
             <p className="text-[10px] md:text-xs uppercase tracking-[0.6em] text-gold" style={{ fontFamily: "var(--font-display)" }}>Save the Date</p>
-            <p className="mt-6 text-5xl md:text-7xl text-maroon tracking-[0.14em]" style={{ fontFamily: "var(--font-serif)" }}>{wedding.weddingDateShort}</p>
-            <p className="mt-4 text-xs md:text-sm uppercase tracking-[0.5em] text-burgundy/70" style={{ fontFamily: "var(--font-display)" }}>{wedding.city}</p>
+            <p className="mt-4 md:mt-6 text-[2.75rem] md:text-7xl text-maroon tracking-[0.14em] leading-tight" style={{ fontFamily: "var(--font-serif)" }}>{wedding.weddingDateShort}</p>
+            <p className="mt-3 md:mt-4 text-[10px] md:text-sm uppercase tracking-[0.5em] text-burgundy/70" style={{ fontFamily: "var(--font-display)" }}>{wedding.city}</p>
           </div>
           
           <div className="relative mt-8 md:mt-10 h-24 md:h-32 w-full opacity-70 z-0">

@@ -5,13 +5,13 @@ import { wedding } from "./data";
 import { FloralCorner, AmbientGlow } from "./Ornaments";
 export function Contact() {
   return (
-    <section id="contact" className="relative paper-bg py-24 md:py-32">
+    <section id="contact" className="relative paper-bg py-20 md:py-24">
       <AmbientGlow intensity={0.1} />
       <FloralCorner pos="tl" className="w-32 md:w-44 opacity-55" />
       <FloralCorner pos="br" className="w-32 md:w-44 opacity-55" />
       <div className="mx-auto max-w-6xl px-6">
         <SectionTitle eyebrow="Get in Touch" title="Contact & Location" subtitle="Our coordinators are here to help." />
-        <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="mt-12 md:mt-16 grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
           {wedding.coordinators.map((c, i) => (
             <motion.div
               key={i}
@@ -20,12 +20,12 @@ export function Contact() {
               viewport={{ once: true }}
               transition={{ delay: i * 0.12, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
               whileHover={{ y: -8, scale: 1.02 }}
-              className="group relative rounded-3xl border border-gold/50 bg-white/80 backdrop-blur p-8 gold-glow transition-shadow duration-500"
+              className="group relative rounded-3xl border border-gold/50 bg-white/80 backdrop-blur p-6 md:p-8 gold-glow transition-shadow duration-500 h-full flex flex-col"
             >
               <div aria-hidden className="pointer-events-none absolute -inset-1 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" style={{ background: "radial-gradient(ellipse, rgba(212,175,55,0.4), transparent 70%)", filter: "blur(16px)" }} />
               <p className="relative text-xs uppercase tracking-[0.4em] text-gold" style={{ fontFamily: "var(--font-display)" }}>{c.role}</p>
               <h3 className="relative mt-2 text-2xl text-burgundy" style={{ fontFamily: "var(--font-serif)" }}>{c.name}</h3>
-              <div className="relative mt-6 space-y-3 text-sm text-burgundy/80">
+              <div className="relative mt-auto pt-6 space-y-3 text-sm text-burgundy/80">
                 <a href={`tel:${c.phone}`} className="flex items-center gap-3 hover:text-gold transition-colors"><Phone className="h-4 w-4 text-gold" /> {c.phone}</a>
                 <a href={`mailto:${c.email}`} className="flex items-center gap-3 hover:text-gold transition-colors"><Mail className="h-4 w-4 text-gold" /> {c.email}</a>
               </div>

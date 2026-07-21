@@ -84,7 +84,7 @@ export function RSVP() {
   const envelopeScale = showOverlay ? 1.05 : 1;
 
   return (
-    <section ref={sectionRef} id="rsvp" className="relative overflow-hidden paper-bg py-24 md:py-32">
+    <section ref={sectionRef} id="rsvp" className="relative overflow-hidden paper-bg py-20 md:py-24">
       <AmbientGlow intensity={0.12} />
       <GoldenDustField count={14} />
       <FloralCorner pos="tl" className="w-32 md:w-44 opacity-55" />
@@ -97,7 +97,7 @@ export function RSVP() {
           subtitle={`Dear ${wedding.guestName}, your presence is our greatest blessing.`}
         />
 
-        <div className="mt-20 flex justify-center">
+        <div className="mt-12 md:mt-16 flex justify-center items-center w-full">
           {/* ── Envelope ── */}
           <motion.div
             className="relative cursor-default select-none"

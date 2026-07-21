@@ -13,7 +13,7 @@ export function Events() {
     reception: { bg: "linear-gradient(160deg, #ECE6FA 0%, #C8B8EE 100%)", glow: "rgba(140,120,220,0.55)", accent: "#5A3FA0" },
   };
   return (
-    <section id="events" className="relative paper-bg py-24 md:py-32">
+    <section id="events" className="relative paper-bg py-20 md:py-24">
       <AmbientGlow intensity={0.12} />
       <GoldenDustField count={18} />
       <FloralCorner pos="tl" className="w-40 md:w-56 opacity-60" />
@@ -22,7 +22,7 @@ export function Events() {
       <div className="relative mx-auto max-w-7xl px-6">
         <SectionTitle eyebrow="Join us for" title="The Wedding Celebrations" subtitle="Five days, five traditions — each a page from our love story." />
 
-        <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 md:gap-5">
+        <div className="mt-12 md:mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 md:gap-5 items-stretch">
           {wedding.events.map((e, i) => {
             const theme = themes[e.key] ?? themes.haldi;
             return (
@@ -33,7 +33,7 @@ export function Events() {
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.7, delay: i * 0.08 }}
               whileHover={{ y: -12, rotate: i % 2 ? 0.8 : -0.8, scale: 1.03 }}
-              className="group relative"
+              className="group relative flex flex-col h-full"
             >
               {/* stacked paper layer */}
               <div aria-hidden className="absolute -inset-1 rounded-[20px] bg-blush/25 rotate-[1.2deg]" />
@@ -43,7 +43,7 @@ export function Events() {
                 filter: "blur(18px)",
               }} />
               <div
-                className="relative rounded-[18px] px-5 py-7 text-center overflow-hidden transition-shadow duration-500"
+                className="relative rounded-[18px] px-5 py-7 text-center overflow-hidden transition-shadow duration-500 flex flex-col h-full w-full"
                 style={{
                   background: theme.bg,
                   boxShadow: `0 1px 0 rgba(212,175,55,0.35) inset, 0 -1px 0 rgba(78,16,39,0.08) inset, 0 20px 40px -20px rgba(78,16,39,0.35), 0 0 0 1px ${theme.accent}55, 0 0 25px ${theme.glow}`,
@@ -85,7 +85,7 @@ export function Events() {
                   <p className="mt-1 text-sm italic text-burgundy" style={{ fontFamily: "var(--font-serif)" }}>{e.dressCode}</p>
                 </div>
 
-                <a href={wedding.mapUrl} className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-br from-maroon to-burgundy px-5 py-2 text-[10px] uppercase tracking-[0.35em] text-ivory shadow-md transition-all hover:shadow-[0_10px_30px_-8px_rgba(78,16,39,0.55)]" style={{ fontFamily: "var(--font-display)" }}>
+                <a href={wedding.mapUrl} className="mt-auto pt-6 inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-[10px] uppercase tracking-[0.35em] text-ivory shadow-md transition-all hover:shadow-[0_10px_30px_-8px_rgba(78,16,39,0.55)]" style={{ background: "linear-gradient(to bottom right, #5A1121, #400B17)", fontFamily: "var(--font-display)" }}>
                   <MapPin className="h-3 w-3" /> View Details
                 </a>
               </div>

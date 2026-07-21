@@ -12,7 +12,6 @@ import { Countdown } from "@/components/wedding/Countdown";
 import { RSVP } from "@/components/wedding/RSVP";
 import { Blessings } from "@/components/wedding/Blessings";
 import { Contact } from "@/components/wedding/Contact";
-import { Footer } from "@/components/wedding/Footer";
 import { ClosingExperience } from "@/components/wedding/ClosingExperience";
 import { useLenis } from "@/hooks/useLenis";
 
@@ -24,7 +23,7 @@ function Index() {
   const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   return (
     <main className="relative bg-ivory">
-      <OpeningExperience onEnter={() => {}} />
+      <OpeningExperience onEnter={() => { }} />
       {!opened ? (
         <WelcomeScreen onEnter={() => { setOpened(true); setTimeout(() => scrollTo("hero"), 100); }} />
       ) : (
@@ -39,7 +38,6 @@ function Index() {
           <RSVP />
           <Blessings />
           <Contact />
-          <Footer />
           <ClosingExperience />
         </>
       )}

@@ -90,8 +90,8 @@ export function Gallery() {
           <CornerFrame pos="bl" />
           <CornerFrame pos="br" />
 
-          {/* Featured Image — locked 16:9 aspect */}
-          <div className="relative w-full" style={{ paddingBottom: "60%" }}>
+          {/* Featured Image — locked aspect ratio to prevent CLS */}
+          <div className="relative w-full aspect-[4/3] md:aspect-[16/9]">
             <AnimatePresence initial={false} custom={direction} mode="popLayout">
               <motion.div
                 key={activeIdx}
@@ -106,6 +106,8 @@ export function Gallery() {
                 <img
                   src={imgs[activeIdx]}
                   alt={captions[activeIdx] ?? `Moment ${activeIdx + 1}`}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover"
                   draggable={false}
                 />
@@ -165,6 +167,8 @@ export function Gallery() {
                     <img
                       src={src}
                       alt={captions[i] ?? `Moment ${i + 1}`}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover"
                       draggable={false}
                     />
