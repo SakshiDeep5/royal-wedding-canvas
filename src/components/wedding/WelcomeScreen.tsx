@@ -6,8 +6,12 @@ import ganeshaImg from "../../assets/ganesha.png";
 
 export function WelcomeScreen({ onEnter }: { onEnter: () => void }) {
   return (
-    <section className="relative min-h-screen overflow-hidden paper-bg">
-      <AmbientGlow intensity={0.18} />
+    <section className="relative min-h-screen overflow-hidden paper-bg mandala-bg">
+      <AmbientGlow intensity={0.22} />
+      {/* Deep warm background glow */}
+      <div aria-hidden className="pointer-events-none absolute inset-0" style={{
+        background: "radial-gradient(ellipse 60% 50% at 50% 50%, rgba(212,175,55,0.18), transparent 60%), radial-gradient(circle at 15% 85%, rgba(183,110,121,0.18), transparent 45%), radial-gradient(circle at 85% 15%, rgba(212,175,55,0.15), transparent 45%)"
+      }} />
       <GoldenDustField count={26} />
       <PalaceSilhouette className="opacity-30" opacity={0.3} />
 
@@ -18,11 +22,17 @@ export function WelcomeScreen({ onEnter }: { onEnter: () => void }) {
           <div aria-hidden className="absolute -inset-x-3 -inset-y-2 rounded-[28px] bg-[#EBE1D5] rotate-[-1.5deg] shadow-[0_20px_50px_-12px_rgba(0,0,0,0.5)]" />
           <div aria-hidden className="absolute -inset-x-1 -inset-y-1 rounded-[26px] bg-[#F4E9DC] rotate-[0.8deg] shadow-[0_15px_30px_-10px_rgba(0,0,0,0.4)]" />
 
+          {/* Outer glow halo */}
+          <div aria-hidden className="absolute -inset-6 rounded-[32px] pointer-events-none" style={{
+            background: "radial-gradient(ellipse at center, rgba(212,175,55,0.35), transparent 65%)",
+            filter: "blur(20px)",
+            animation: "gold-glow-pulse 5s ease-in-out infinite",
+          }} />
           <motion.div
             initial={{ opacity: 0, y: 40, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-            className="relative invitation-card rounded-[24px] px-6 py-10 md:px-12 md:py-14 text-center shadow-[0_10px_40px_-10px_rgba(0,0,0,0.3)] bg-[#FDFBF7]"
+            className="relative invitation-card gold-glow rounded-[24px] px-6 py-10 md:px-12 md:py-14 text-center bg-[#FDFBF7]"
           >
             {/* Shimmering border */}
             <div className="absolute inset-0 rounded-[24px] overflow-hidden pointer-events-none">
@@ -40,10 +50,16 @@ export function WelcomeScreen({ onEnter }: { onEnter: () => void }) {
 
             <div className="relative z-10 flex flex-col items-center">
               
-              {/* Ganesha */}
+              {/* Ganesha with glowing halo */}
               <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.1 }} className="mb-4 relative">
-                <div className="absolute inset-0 rounded-full border border-gold/40 scale-110 shadow-[0_0_15px_rgba(212,175,55,0.2)]" />
-                <img src={ganeshaImg} alt="Lord Ganesha" className="w-12 h-12 md:w-16 md:h-16 object-contain opacity-90" />
+                <div aria-hidden className="absolute -inset-4 rounded-full" style={{
+                  background: "radial-gradient(circle, rgba(212,175,55,0.55), transparent 65%)",
+                  filter: "blur(12px)",
+                  animation: "gold-glow-pulse 3.5s ease-in-out infinite",
+                }} />
+                <div className="absolute inset-0 rounded-full border border-gold/50 scale-125" style={{ boxShadow: "0 0 24px rgba(212,175,55,0.55), inset 0 0 12px rgba(212,175,55,0.35)" }} />
+                <div className="absolute inset-0 rounded-full border border-gold/25 scale-[1.55] animate-[ring-breathe_4s_ease-in-out_infinite]" />
+                <img src={ganeshaImg} alt="Lord Ganesha" className="relative w-14 h-14 md:w-20 md:h-20 object-contain drop-shadow-[0_0_10px_rgba(212,175,55,0.6)]" />
               </motion.div>
 
               <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.6 }} className="mt-2 text-[9px] md:text-[10px] uppercase tracking-[0.5em] text-burgundy/70" style={{ fontFamily: "var(--font-display)" }}>
