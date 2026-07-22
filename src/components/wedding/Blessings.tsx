@@ -11,7 +11,7 @@ const seed = [
   { name: "Grandma", msg: "My heartfelt blessings to my dear grandchildren. May you always find happiness in each other, in every season, in every silence, in every song. You carry my heart with you always." },
 ];
 
-const READ_MORE_LIMIT = 110;
+const READ_MORE_LIMIT = 90;
 
 export function Blessings() {
   const [list, setList] = useState(seed);
@@ -107,7 +107,7 @@ export function Blessings() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 whileHover={{ y: -6 }}
-                className="relative w-72 md:w-80 shrink-0 snap-center rounded-2xl border border-gold/60 bg-white p-6 gold-glow flex flex-col h-[280px] md:h-[300px]"
+                className="relative w-64 md:w-72 shrink-0 snap-center rounded-2xl border border-gold/60 bg-white p-5 gold-glow flex flex-col h-[240px] md:h-[260px]"
               >
                 <div aria-hidden className="pointer-events-none absolute inset-2 rounded-xl border border-gold/20" />
                 <p className="italic text-burgundy leading-relaxed" style={{ fontFamily: "var(--font-serif)" }}>
