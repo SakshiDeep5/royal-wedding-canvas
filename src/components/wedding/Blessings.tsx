@@ -95,7 +95,7 @@ export function Blessings() {
 
         <div
           ref={trackRef}
-          className="flex gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory no-scrollbar py-6 px-10"
+          className="flex gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory no-scrollbar py-6 px-10 items-stretch"
         >
           {list.map((b, i) => {
             const isLong = b.msg.length > READ_MORE_LIMIT;
@@ -107,7 +107,7 @@ export function Blessings() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 whileHover={{ y: -6 }}
-                className="relative w-72 md:w-80 shrink-0 snap-center rounded-2xl border border-gold/60 bg-white p-6 gold-glow flex flex-col h-full"
+                className="relative w-72 md:w-80 shrink-0 snap-center rounded-2xl border border-gold/60 bg-white p-6 gold-glow flex flex-col h-[280px] md:h-[300px]"
               >
                 <div aria-hidden className="pointer-events-none absolute inset-2 rounded-xl border border-gold/20" />
                 <p className="italic text-burgundy leading-relaxed" style={{ fontFamily: "var(--font-serif)" }}>
@@ -116,7 +116,7 @@ export function Blessings() {
                 {isLong && (
                   <button
                     onClick={() => setExpanded(i)}
-                    className="mt-3 text-xs uppercase tracking-[0.3em] text-gold hover:text-maroon transition-colors"
+                    className="mt-3 text-xs uppercase tracking-[0.3em] text-gold hover:text-maroon transition-colors text-left"
                     style={{ fontFamily: "var(--font-display)" }}
                   >
                     Read more →

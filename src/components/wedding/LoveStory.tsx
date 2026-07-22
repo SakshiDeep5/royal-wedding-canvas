@@ -1,109 +1,161 @@
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { SectionTitle } from "./SectionTitle";
-import { wedding } from "./data";
-import { FloralCorner, AmbientGlow, GoldenDustField, PeacockFeather, SectionDivider } from "./Ornaments";
+import { useRef, useState } from "react";
+import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { wedding } from "./data";
+import paperTexture from "@/assets/paper-texture.jpg";
 
 export function LoveStory() {
+  const scrollRef = useRef<HTMLDivElement>(null);
   const [currentPage, setCurrentPage] = useState(0);
-  const totalPages = wedding.loveStory.length;
 
-  const next = () => setCurrentPage((p) => Math.min(totalPages - 1, p + 1));
-  const prev = () => setCurrentPage((p) => Math.max(0, p - 1));
+  const scroll = (direction: "left" | "right") => {
+    if (scrollRef.current) {
+      const { scrollLeft, clientWidth } = scrollRef.current;
+      const scrollTo = direction === "left" ? scrollLeft - clientWidth / 1.5 : scrollLeft + clientWidth / 1.5;
+      scrollRef.current.scrollTo({ left: scrollTo, behavior: "smooth" });
+    }
+  };
+
+  const handleScroll = () => {
+    if (scrollRef.current) {
+      const { scrollLeft, clientWidth } = scrollRef.current;
+      const newPage = Math.round(scrollLeft / (clientWidth / 1.5));
+      setCurrentPage(Math.min(wedding.loveStory.length - 1, Math.max(0, newPage)));
+    }
+  };
 
   return (
-    <section id="story" className="relative paper-bg py-20 md:py-24">
-      <AmbientGlow intensity={0.1} />
-      <div aria-hidden className="pointer-events-none absolute inset-0 opacity-30 mandala-bg" />
-      <GoldenDustField count={14} />
-      <FloralCorner pos="tl" className="w-36 md:w-48 opacity-55" />
-      <FloralCorner pos="br" className="w-36 md:w-48 opacity-55" />
-      <PeacockFeather className="absolute right-4 top-24 w-16 md:w-24 opacity-40 hidden md:block" />
+    <section id="story" className="relative py-12 md:py-16 overflow-hidden bg-[#FDFBF7]">
+      {/* Background Texture & Lighting */}
+      <div 
+        className="absolute inset-0 pointer-events-none opacity-40 mix-blend-multiply" 
+        style={{ backgroundImage: `url(${paperTexture})`, backgroundSize: "cover" }} 
+      />
+      <div className="absolute inset-0 pointer-events-none" style={{
+        background: "radial-gradient(circle at 50% 50%, rgba(255,255,255,0.7) 0%, rgba(230,220,205,0.3) 100%)"
+      }} />
 
-      <div className="mx-auto max-w-6xl px-4 md:px-6">
-        <SectionTitle eyebrow="Our Journey" title="Love Story" subtitle="Every love story is beautiful, but ours is our favourite." />
+      <div className="relative mx-auto max-w-7xl px-4 md:px-8 z-10 flex flex-col items-center">
         
-        <div className="relative mt-12 md:mt-16 mx-auto w-[90%] md:w-11/12 lg:max-w-4xl perspective-[2000px]">
-          {/* Outer glow halo */}
-          <div aria-hidden className="absolute -inset-4 md:-inset-6 rounded-[20px] pointer-events-none" style={{
-            background: "radial-gradient(ellipse at center, rgba(212,175,55,0.35), transparent 65%)",
-            filter: "blur(24px)",
-            animation: "gold-glow-pulse 6s ease-in-out infinite",
-          }} />
-          
-          {/* Navigation Controls (Moved outside to prevent overlap) */}
-          <div className="absolute top-1/2 -translate-y-1/2 -left-6 md:-left-16 z-30">
-            <button onClick={prev} disabled={currentPage === 0} className="p-2 md:p-3 rounded-full bg-white shadow-lg border border-gold/30 text-burgundy hover:bg-gold hover:text-white transition-colors disabled:opacity-0">
-              <ChevronLeft size={24} />
-            </button>
+        {/* Title Section */}
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="flex flex-col items-center text-center"
+        >
+          <p className="uppercase text-[#D4AF37] tracking-[0.3em] text-[clamp(0.6rem,1.5vh,0.75rem)] font-medium mb-3" style={{ fontFamily: "var(--font-display)" }}>
+            Our Journey
+          </p>
+          <h2 className="text-[#4A0E17] text-[clamp(2.5rem,6vh,4rem)] leading-tight mb-4" style={{ fontFamily: "var(--font-serif)" }}>
+            Love Story
+          </h2>
+          <div className="flex items-center gap-2 mb-4">
+            <div className="w-10 h-px bg-[#D4AF37]"></div>
+            <div className="w-2 h-2 rotate-45 border border-[#D4AF37]"></div>
+            <div className="w-10 h-px bg-[#D4AF37]"></div>
           </div>
-          <div className="absolute top-1/2 -translate-y-1/2 -right-6 md:-right-16 z-30">
-            <button onClick={next} disabled={currentPage === totalPages - 1} className="p-2 md:p-3 rounded-full bg-white shadow-lg border border-gold/30 text-burgundy hover:bg-gold hover:text-white transition-colors disabled:opacity-0">
-              <ChevronRight size={24} />
-            </button>
-          </div>
+          <p className="text-[#4A0E17]/80 text-sm md:text-base italic" style={{ fontFamily: "var(--font-serif)" }}>
+            Every chapter of our forever.
+          </p>
+        </motion.div>
 
-          {/* Scrapbook Background */}
-          <div className="relative w-full h-auto min-h-[500px] md:aspect-[16/10] bg-[#F5EAD6] rounded-xl overflow-hidden border-2 border-gold/60 flex flex-col md:flex-row" style={{ boxShadow: "inset 0 0 60px rgba(100,50,0,0.12), 0 0 0 6px rgba(255,253,248,0.7), 0 0 0 7px rgba(212,175,55,0.5), 0 25px 60px -10px rgba(78,16,39,0.35)" }}>
-            {/* Inner gold hairline frame */}
-            <div aria-hidden className="pointer-events-none absolute inset-2 rounded-lg border border-gold/40 z-10" />
-            <div aria-hidden className="pointer-events-none absolute inset-3 rounded-md border border-gold/15 z-10" />
-            
-            {/* Book Spine Desktop */}
-            <div className="absolute left-1/2 top-0 bottom-0 w-8 -translate-x-1/2 bg-gradient-to-r from-transparent via-[#dcbca0] to-transparent opacity-50 z-20 hidden md:block" />
-            <div className="absolute left-1/2 top-0 bottom-0 w-[2px] -translate-x-1/2 bg-[#b89578] opacity-50 z-20 hidden md:block" />
-            
-            {/* Book Spine Mobile (Horizontal) */}
-            <div className="absolute left-0 top-[45%] w-full h-4 -translate-y-1/2 bg-gradient-to-b from-transparent via-[#dcbca0] to-transparent opacity-50 z-20 md:hidden" />
-            <div className="absolute left-0 top-[45%] w-full h-[2px] -translate-y-1/2 bg-[#b89578] opacity-50 z-20 md:hidden" />
-
-            <AnimatePresence mode="wait">
-              <motion.div 
-                key={currentPage}
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.4, ease: "easeInOut" }}
-                className="relative w-full flex flex-col md:flex-row md:absolute md:inset-0 p-4 md:p-8"
-              >
-                {/* Left Page (Image) */}
-                <div className="flex-1 flex flex-col items-center justify-center p-4 md:border-r border-[#b89578]/50 md:pr-8 pb-10 md:pb-4 relative">
-                  <div className="relative rotate-[-2deg] bg-white p-2 pb-6 md:p-4 md:pb-12 shadow-xl border border-gray-200 w-[90%] md:w-full">
-                     {/* @ts-ignore */}
-                    <img src={wedding.loveStory[currentPage].image} alt={wedding.loveStory[currentPage].title} loading="lazy" className="w-full aspect-[4/3] md:h-auto md:max-h-[50vh] object-cover" />
-                    <div className="absolute bottom-1 md:bottom-4 left-0 w-full text-center">
-                      <p className="text-[10px] md:text-sm text-gray-500 italic" style={{ fontFamily: "var(--font-serif)" }}>{wedding.loveStory[currentPage].date}</p>
-                    </div>
-                  </div>
-                  {/* Wax Seal decorative */}
-                  <div className="absolute top-2 left-2 md:top-8 md:left-8 w-10 h-10 rounded-full bg-red-800 shadow-md flex items-center justify-center opacity-80 rotate-12 z-10">
-                     <span className="text-gold text-xs" style={{ fontFamily: "var(--font-display)" }}>{wedding.groomInitial}</span>
-                  </div>
-                </div>
-
-                {/* Right Page (Text) */}
-                <div className="flex-1 flex flex-col justify-center items-center md:items-start text-center md:text-left p-6 md:pl-10 relative pt-10 md:pt-4">
-                  <p className="text-xs uppercase tracking-[0.4em] text-gold" style={{ fontFamily: "var(--font-display)" }}>Chapter {currentPage + 1}</p>
-                  <h3 className="mt-4 text-3xl md:text-4xl text-burgundy italic" style={{ fontFamily: "var(--font-serif)" }}>{wedding.loveStory[currentPage].title}</h3>
-                  <div className="mt-4 w-12 h-px bg-gold" />
-                  <p className="mt-6 text-burgundy/80 text-base md:text-xl leading-relaxed" style={{ fontFamily: "var(--font-serif)" }}>{wedding.loveStory[currentPage].text}</p>
+        {/* Timeline Carousel */}
+        <div className="relative w-full mt-8 md:mt-12">
+          {/* Scrolling Container */}
+          <div 
+            ref={scrollRef}
+            onScroll={handleScroll}
+            className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar relative w-full pt-4 pb-4 md:justify-center"
+          >
+            {wedding.loveStory.map((item, i) => {
+              const isActive = i === currentPage;
+              
+              return (
+                <div key={i} className="relative shrink-0 w-[260px] md:w-[300px] flex flex-col items-center snap-center px-2 md:px-4">
                   
-                  {/* Timeline dot connecting pages visually */}
-                  <div className="absolute top-1/2 left-0 -translate-x-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-gold shadow-[0_0_10px_rgba(212,175,55,0.7)] hidden md:block -ml-2" />
+                  {/* Continuous Connecting Line */}
+                  <div className="absolute top-[280px] left-0 w-full h-px bg-[#D4AF37]/30">
+                    <motion.div 
+                      className="h-full bg-[#D4AF37]"
+                      initial={{ width: 0 }}
+                      animate={{ width: currentPage >= i ? "100%" : "0%" }}
+                      transition={{ duration: 0.6 }}
+                    />
+                  </div>
+
+                  {/* Node at bottom-center of photo */}
+                  <div className="absolute top-[280px] left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-3 h-3 rounded-full bg-white border border-[#D4AF37] flex items-center justify-center">
+                    <motion.div 
+                      className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]"
+                      animate={{ scale: isActive ? 1.5 : 1, opacity: isActive ? 1 : 0.5 }}
+                    />
+                  </div>
+
+                  {/* Photo Container */}
+                  <div className="h-[280px] w-full flex items-end justify-center pb-4 z-10 pointer-events-none">
+                    <motion.div 
+                      animate={{
+                        width: isActive ? 200 : 180,
+                        height: isActive ? 260 : 240,
+                        opacity: isActive ? 1 : 0.5,
+                        boxShadow: isActive ? "0 20px 40px rgba(0,0,0,0.2)" : "0 10px 20px rgba(0,0,0,0.05)",
+                        borderColor: isActive ? "rgba(212,175,55,0.8)" : "rgba(212,175,55,0.2)"
+                      }}
+                      className="relative bg-white p-1.5 rounded-[100px_100px_8px_8px] border overflow-hidden pointer-events-auto cursor-pointer transition-colors"
+                      onClick={() => setCurrentPage(i)}
+                    >
+                      <img 
+                        src={item.image} 
+                        alt={item.title} 
+                        className="w-full h-full object-cover rounded-[100px_100px_4px_4px]"
+                      />
+                    </motion.div>
+                  </div>
+
+                  {/* Text Content */}
+                  <div className="mt-8 flex flex-col items-center text-center px-2">
+                    <p className="text-[#D4AF37] text-[10px] md:text-xs uppercase tracking-[0.2em] mb-2" style={{ fontFamily: "var(--font-display)" }}>
+                      {item.date}
+                    </p>
+                    <h4 className="text-[#4A0E17] text-xl md:text-2xl font-serif">
+                      {item.title}
+                    </h4>
+                    <div className="flex justify-center items-center my-3">
+                      <div className="w-2.5 h-2.5 rotate-45 border border-[#D4AF37]/60"></div>
+                    </div>
+                    <p className="text-[#4A0E17]/70 text-xs md:text-sm italic leading-relaxed line-clamp-3" style={{ fontFamily: "var(--font-serif)" }}>
+                      {item.text}
+                    </p>
+                  </div>
+
                 </div>
-              </motion.div>
-            </AnimatePresence>
+              );
+            })}
           </div>
-
-          {/* Pagination Indicators */}
-          <div className="flex justify-center gap-2 mt-8 md:mt-12">
-            {wedding.loveStory.map((_, i) => (
-              <button key={i} aria-label={`Go to chapter ${i + 1}`} onClick={() => setCurrentPage(i)} className={`w-2 h-2 rounded-full transition-all ${i === currentPage ? "bg-gold w-6" : "bg-gold/30"}`} />
-            ))}
-          </div>
-
         </div>
+
+        {/* Navigation & Pagination */}
+        <div className="mt-10 flex items-center justify-center gap-6 text-[#4A0E17]">
+          <button 
+            onClick={() => scroll("left")}
+            className="w-10 h-10 rounded-full border border-[#D4AF37] bg-white/50 backdrop-blur flex items-center justify-center hover:bg-[#D4AF37] hover:text-white transition-all shadow-sm"
+          >
+            <ChevronLeft size={20} strokeWidth={1.5} />
+          </button>
+          
+          <div className="text-sm font-serif tracking-wider">
+            {String(currentPage + 1).padStart(2, '0')} / {String(wedding.loveStory.length).padStart(2, '0')}
+          </div>
+          
+          <button 
+            onClick={() => scroll("right")}
+            className="w-10 h-10 rounded-full border border-[#D4AF37] bg-white/50 backdrop-blur flex items-center justify-center hover:bg-[#D4AF37] hover:text-white transition-all shadow-sm"
+          >
+            <ChevronRight size={20} strokeWidth={1.5} />
+          </button>
+        </div>
+
       </div>
     </section>
   );

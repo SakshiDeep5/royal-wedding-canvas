@@ -10,6 +10,8 @@ import iconMehendi from "@/assets/icon-mehendi.png";
 import iconSangeet from "@/assets/icon-sangeet.png";
 import iconWedding from "@/assets/icon-wedding.png";
 import iconReception from "@/assets/icon-reception.png";
+import f1 from "@/assets/bride-family.png";
+import f2 from "@/assets/groom-family.png";
 import ganesha from "@/assets/ganesha.png";
 
 export const wedding = {
@@ -45,7 +47,7 @@ export const wedding = {
   families: {
     bride: {
       title: "Bride's Family",
-      photo: g2,
+      photo: f1,
       members: [
         { name: "Mr. Rajesh Malhotra", relation: "Father of the Bride", bio: "A gentle soul, storyteller, and Isha's forever hero." },
         { name: "Mrs. Meera Malhotra", relation: "Mother of the Bride", bio: "The warm heart of the Malhotra home and Isha's guiding light." },
@@ -54,7 +56,7 @@ export const wedding = {
     },
     groom: {
       title: "Groom's Family",
-      photo: g6,
+      photo: f2,
       members: [
         { name: "Mr. Vikram Kapoor", relation: "Father of the Groom", bio: "A pillar of quiet strength who taught Aarav the meaning of family." },
         { name: "Mrs. Anjali Kapoor", relation: "Mother of the Groom", bio: "Keeper of recipes, prayers, and every one of Aarav's childhood memories." },
