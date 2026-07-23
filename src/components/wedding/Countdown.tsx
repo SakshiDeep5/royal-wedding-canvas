@@ -13,14 +13,14 @@ export function Countdown() {
   useEffect(() => { const i = setInterval(() => setT(diff(target)), 1000); return () => clearInterval(i); }, []); // eslint-disable-line
   const items = [{ label: "Days", val: t.d }, { label: "Hours", val: t.h }, { label: "Minutes", val: t.m }, { label: "Seconds", val: t.s }];
   return (
-    <section id="countdown" className="relative overflow-hidden bg-burgundy py-24 md:py-32 text-ivory">
+    <section id="countdown" className="relative overflow-hidden bg-[#FAF8F4] py-24 md:py-32">
       <GoldenDustField count={36} />
       <AmbientGlow intensity={0.2} />
       {/* Rotating mandala background */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 opacity-20" style={{
-        backgroundImage: "radial-gradient(circle at center, transparent 60%, rgba(0,0,0,0.4) 100%)",
+      <div aria-hidden className="pointer-events-none absolute inset-0" style={{
+        backgroundImage: "radial-gradient(ellipse at 50% 50%, rgba(212,175,55,0.06) 0%, transparent 70%)",
       }} />
-      <div aria-hidden className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[720px] h-[720px] opacity-15 animate-[mandala-spin_80s_linear_infinite]">
+      <div aria-hidden className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[720px] h-[720px] opacity-[0.09] animate-[mandala-spin_80s_linear_infinite]">
         <svg viewBox="0 0 400 400" className="w-full h-full text-gold">
           <g fill="none" stroke="currentColor" strokeWidth="0.6" opacity="0.9">
             <circle cx="200" cy="200" r="180"/><circle cx="200" cy="200" r="140"/>
@@ -31,8 +31,8 @@ export function Countdown() {
         </svg>
       </div>
       <div className="relative z-10 mx-auto max-w-5xl px-6 text-center">
-        <p className="text-xs uppercase tracking-[0.5em] text-gold" style={{ fontFamily: "var(--font-display)" }}>Counting Down</p>
-        <h2 className="mt-4 text-4xl md:text-6xl" style={{ fontFamily: "var(--font-serif)" }}>Until We Say <span className="italic gold-text">I Do</span></h2>
+        <p className="text-xs uppercase tracking-[0.5em] text-[#D4AF37]" style={{ fontFamily: "var(--font-display)" }}>Counting Down</p>
+        <h2 className="mt-4 text-4xl md:text-6xl text-[#4A0E17]" style={{ fontFamily: "var(--font-serif)" }}>Until We Say <span className="italic gold-text">I Do</span></h2>
         <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6">
           {items.map((i, idx) => (
             <motion.div
